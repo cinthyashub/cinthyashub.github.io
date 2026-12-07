@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pronunciation Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Figtree:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, encouraging coach for busy teachers — short, clear, ready to use tomorrow.
+   IDEA: a coach's clipboard — pick today's lesson, get a pronunciation "layer" to add in 2–5 minutes.
+   PICTURE: the live Lesson Layer tool itself, plus sound tools that speak out loud.
+   COLOUR and TYPE: Cinthya's Hub — plum, deep rose, gold details, cream; Playfair Display + Figtree.
+   LAYOUT: modest header, sticky tab row, one working tool per tab, stacks on phones. */
+:root{color-scheme:light dark;--bg:light-dark(#FCF6F3,#1f0e18);--ink:light-dark(#4A1E36,#F7E6EA);--soft:light-dark(#6E5562,#d9bfcb);--rose:light-dark(#9C3D63,#e07fa5);--roseD:light-dark(#7A2C4C,#f0a3c1);--gold:#D4A24C;--card:light-dark(#F9EEF0,#2c1523);--alt:light-dark(#F7E6EA,#27121f);--line:light-dark(#EBD9DE,#4a2a3b);--plum:#4A1E36;--ok:light-dark(#2f7a52,#7fd3a5);--bad:light-dark(#b23a3a,#ff9b9b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.1;text-wrap:balance}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;font-weight:600}
+button:hover{border-color:var(--rose)}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--rose);color:#fff;border-color:var(--rose)}.btn:hover{background:var(--roseD);border-color:var(--roseD)}
+.muted{color:var(--soft)}.small{font-size:14px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 22px -14px rgba(74,30,54,.35)}
+.say{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;font-size:15px}
+.say svg{width:16px;height:16px;flex:none}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}@keyframes pop{50%{transform:scale(1.12)}}@keyframes shake{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.view.on .card{animation:rise .45s both}.view.on .card:nth-child(2){animation-delay:.06s}.view.on .card:nth-child(3){animation-delay:.12s}.view.on .card:nth-child(4){animation-delay:.18s}.view.on .card:nth-child(n+5){animation-delay:.24s}
+.pop{animation:pop .35s}.shake{animation:shake .3s}.w{transition:background .15s;padding:0 2px;border-radius:5px}.w.hl{background:var(--gold);color:#4A1E36}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:50;width:100%;height:100%}
+#toast{position:fixed;left:50%;top:84px;transform:translate(-50%,-20px);opacity:0;transition:.3s;background:var(--gold);color:#4A1E36;font-weight:700;padding:10px 20px;border-radius:999px;z-index:40;pointer-events:none}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--plum);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(32px,5vw,48px);color:#fff}
+header p{margin:8px 0 0;color:#F0DCE4;max-width:60ch}
+.hub{font-family:"Great Vibes",cursive;color:var(--gold);font-size:26px}
+.voice{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#F0DCE4;font-size:14px}
+.voice button{background:transparent;color:#fff;border-color:#7a4a63;min-height:40px;padding:6px 12px}
+.voice button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#4A1E36}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;scrollbar-width:thin}
+nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:9px 14px;border-radius:999px;font-size:15px}
+nav a[aria-current=page]{background:var(--rose);color:#fff}
+</style>
+<header class="band" style="padding-bottom:28px">
+  <div class="wrap">
+    <div>
+      <div class="hub">Cinthya's Hub</div>
+      <h1>Pronunciation Coach</h1>
+      <p>Explicación, práctica y ejercicios por grado para enseñar pronunciación en inglés.</p>
+    </div>
+    <div class="voice" role="group" aria-label="Voice speed">Voice
+      <button data-rate="0.95" aria-pressed="true">Normal</button>
+      <button data-rate="0.6" aria-pressed="false">Slow</button>
+      <button id="accent" aria-pressed="false" title="Switch accent">US accent</button>
+    </div>
+  </div>
+</header>
+<nav aria-label="Sections"><div class="row" id="tabs">
+  <a href="#features">1. Explicación</a><a href="#sounds">2. Práctica</a><a href="#grades">3. Ejercicios por grado</a>
+</div><div class="row sub" id="subnav"></div></nav>
+
+<main>
+<style>
+.view{display:none}.view.on{display:block}
+.sec-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:end;margin-bottom:20px}
+.sec-h h2{font-size:clamp(26px,3.6vw,36px)}.sec-h p{margin:6px 0 0;max-width:62ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button[aria-pressed=true]{background:var(--rose);color:#fff;border-color:var(--rose)}
+.layer{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:20px}
+.layer .card h3{font-size:21px;margin-bottom:6px}
+.mins{display:inline-block;background:var(--gold);color:#4A1E36;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin-bottom:10px}
+.layer ol{padding-left:20px;margin:8px 0 12px}.layer li{margin:4px 0}
+.ex{background:var(--alt);border-radius:12px;padding:10px 12px;font-size:15px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.why{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));margin-top:28px}
+.bar{display:grid;grid-template-columns:7.5em 1fr 3em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar i{display:block;height:16px;border-radius:8px;background:var(--rose)}.bar b{text-align:right}
+</style>
+<style>
+.spin{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:24px;align-items:center;background:var(--plum);color:#fff;border-radius:28px;padding:clamp(18px,3vw,32px);margin-bottom:32px}
+@media(max-width:760px){.spin{grid-template-columns:1fr}}
+.wheelbox{position:relative;width:100%;max-width:340px;aspect-ratio:1;margin:0 auto}
+.wheelbox svg{width:100%;height:100%;transition:transform 3.6s cubic-bezier(.17,.89,.21,1)}
+.pin{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border:16px solid transparent;border-top:26px solid var(--gold);filter:drop-shadow(0 2px 2px rgba(0,0,0,.4));z-index:2}
+.spin h2{color:#fff;font-size:clamp(26px,3.6vw,36px)}.spin p{color:#F0DCE4}
+#spinOut .card{background:#fff;color:#4A1E36;margin-top:14px}#spinOut .card .muted{color:#6E5562}
+.tbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:10px;display:none}.tbar i{display:block;height:100%;width:0;background:var(--gold);transition:width 1s linear}
+.timer{margin-top:10px}.timer.run{background:var(--gold);color:#4A1E36;border-color:var(--gold)}
+#teams{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;display:none;gap:8px;background:var(--plum);padding:8px;border-radius:999px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5)}
+#teams.on{display:flex}#teams button{border-radius:999px;min-width:120px;background:transparent;color:#fff;border-color:#7a4a63}#teams button.turn{background:var(--gold);color:#4A1E36;border-color:var(--gold)}#teams .x{min-width:44px}
+</style>
+<style>
+.help{background:light-dark(#fff,#2c1523);border:2px dashed light-dark(#e7c9d6,#5a3448);border-radius:18px;padding:14px 18px;margin:0 0 22px;font-size:16px}
+.help b{color:var(--rose)}.help ol{margin:6px 0 0;padding-left:22px}.help li{margin:3px 0}
+.tiles{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:22px}
+.tile{display:block;text-decoration:none;color:#4A1E36;border-radius:26px;padding:26px 22px;min-height:190px;box-shadow:0 10px 26px -16px rgba(74,30,54,.45);transition:transform .2s}
+.tile:hover{transform:translateY(-4px)}.tile .n{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff;font-weight:800;font-size:20px;color:#9C3D63}
+.tile h3{font-size:25px;margin:14px 0 6px}.tile p{margin:0;color:#6E5562}
+nav .sub{padding-top:0;display:none}nav .sub.on{display:flex}nav .sub a{font-size:14px;padding:7px 12px;background:var(--card)}nav .sub a[aria-current=page]{background:var(--p4);color:var(--ink);outline:2px solid var(--rose)}
+nav .sub .tools{margin-left:auto;display:flex;gap:6px;flex:none}nav .sub .tools button{min-height:36px;padding:4px 12px;font-size:14px}nav .sub .tools button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#4A1E36}
+</style>
+<style>.feat h3{font-size:21px;margin-bottom:4px}.feat p{margin:6px 0}.feat .tip{border-top:1px dashed var(--line);padding-top:8px;font-size:15px}</style>
+<section class="view band" id="v-features"><div class="wrap">
+  <div class="sec-h"><div><h2>The features of English pronunciation</h2><p class="muted">Tap the speaker to hear each example. Use these cards to explain a feature in one minute.</p></div></div>
+  <div class="help"><b>¿Qué hay aquí?</b> Los 8 rasgos de la pronunciación en inglés que vimos en el taller. Cuando termines, mira <b>Cómo enseñarlo</b> en la fila de arriba. Toca <b>Hear it</b> para escuchar el ejemplo y <b>Show me a classroom idea</b> para ver cómo enseñarlo.</div>
+  <div class="grid feat" id="featOut"></div>
+  <div class="why" style="margin-top:28px">
+    <div class="card"><h3 style="font-size:20px;margin-bottom:6px">Why it matters</h3>
+      <p class="small muted" style="margin:0 0 8px">What causes communication breakdowns between non-native speakers of English (Oxford University Press, 2021)</p>
+      <div class="bar"><span>Pronunciation</span><i style="width:62%"></i><b>60%+</b></div>
+      <div class="bar"><span>Vocabulary</span><i style="width:30%;background:var(--roseD)"></i><b>30%</b></div>
+      <div class="bar"><span>Grammar</span><i style="width:4%;background:var(--gold)"></i><b>4%</b></div>
+    </div>
+    <div class="card"><h3 style="font-size:20px;margin-bottom:6px">The goal: be understood</h3>
+      <p style="margin:0">Aim for <b>international intelligibility</b>, not a native accent. About 80% of communication in English happens without native speakers, so students need to be clear to a global audience and used to hearing many accents.</p>
+    </div>
+  </div>
+
+</div></section>
+
+<style>
+.pairs{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.pr{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.quiz{margin-top:24px;background:var(--plum);color:#fff;border-radius:24px;padding:clamp(18px,3vw,32px)}
+.quiz h3{color:#fff;font-size:26px}.quiz p{color:#F0DCE4}
+.quiz .opts{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}
+.quiz .opts button{font-size:clamp(20px,3vw,30px);min-width:150px;min-height:64px;background:#fff;color:#4A1E36;border:0}
+.quiz .opts button.good{background:#7fd3a5}.quiz .opts button.no{background:#ffb3b3}
+.score{font-weight:700;color:var(--gold)}
+</style>
+<section class="view band" id="v-sounds"><div class="wrap">
+  <div class="sec-h"><div><h2>Sound lab: priorities for Spanish speakers</h2><p class="muted">Minimal pairs for the sounds our students mix up most. Tap a word to hear it, then show students what to do with their mouth.</p></div></div>
+  <div class="help"><b>¿Cómo se usa?</b><ol><li>Proyecta esta pantalla en la pizarra.</li><li>Toca una palabra para escucharla y muestra cómo se mueve la boca.</li><li>Abajo, toca <b>Play mystery word</b>: los alumnos dicen qué palabra escucharon y tú tocas su respuesta.</li></ol><p style="margin:6px 0 0">Tip: activa <b>Team mode</b> (arriba a la derecha) para jugar en 2 equipos.</p></div>
+  <div class="pairs" id="pairsOut"></div>
+  <div class="quiz">
+    <h3>Which word did you hear?</h3>
+    <p>Project this on the board. Press play, students vote with their hands, then tap their answer.</p>
+    <div class="chips" id="quizSets"></div>
+    <div class="opts" id="quizOpts"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="quizPlay" style="background:var(--gold);border-color:var(--gold);color:#4A1E36">Play mystery word</button>
+      <button id="quizNext" style="background:transparent;color:#fff;border-color:#7a4a63">New word</button>
+      <span class="score" id="quizScore">Score 0 / 0</span>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.edgame{display:grid;gap:20px;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+@media(max-width:800px){.edgame{grid-template-columns:1fr}}
+.verb{font-family:"Playfair Display",serif;font-size:clamp(40px,7vw,68px);font-weight:800;text-align:center;margin:18px 0 6px;color:var(--rose)}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.bins button{min-height:76px;font-size:clamp(20px,3vw,26px);font-weight:700}
+.bins button small{display:block;font-size:13px;font-weight:500;color:var(--soft)}
+.fb{text-align:center;min-height:28px;font-weight:600;margin-top:10px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;font-size:15px}
+.cols div{background:var(--alt);border-radius:12px;padding:10px;min-height:120px}
+.cols b{display:block;margin-bottom:4px}
+</style>
+<section class="view band" id="v-ed"><div class="wrap">
+  <div class="sec-h"><div><h2>-ed endings sorter</h2><p class="muted">-ed is never "Ed", so get Ed out of your head! Hear the verb, then sort it by its final sound.</p></div></div>
+  <div class="help"><b>¿Cómo se usa?</b><ol><li>Toca <b>Hear it</b> para escuchar el verbo.</li><li>Los alumnos dicen si termina en /t/, /d/ o /ɪd/.</li><li>Toca la respuesta: la app dice si es correcta y guarda el verbo en su columna.</li></ol></div>
+  <div class="edgame">
+    <div class="card">
+      <div class="muted small" id="edCount" style="text-align:center"></div>
+      <div class="verb" id="edVerb">picked</div>
+      <div style="text-align:center"><button class="say" id="edSay"></button></div>
+      <div class="bins" style="margin-top:18px">
+        <button data-b="t">/t/<small>picked</small></button>
+        <button data-b="d">/d/<small>played</small></button>
+        <button data-b="id">/ɪd/<small>waited</small></button>
+      </div>
+      <div class="fb" id="edFb" aria-live="polite"></div>
+      <div style="text-align:center;margin-top:8px"><button id="edReset">Start again</button></div>
+    </div>
+    <div class="card">
+      <h3 style="font-size:21px;margin-bottom:6px">The rule</h3>
+      <p style="margin:0 0 10px">Look at the sound <b>before</b> -ed. Voiceless sound → /t/. Voiced sound → /d/. A /t/ or /d/ sound → /ɪd/ (an extra syllable).</p>
+      <div class="cols" id="edCols"><div><b>/t/</b></div><div><b>/d/</b></div><div><b>/ɪd/</b></div></div>
+      <p class="small muted" style="margin:12px 0 0">Classroom idea: students write three sentences about yesterday, read them aloud, and you sort the verbs on the board. Then teach the rule and drill with choral repetition.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.words{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}
+.wcard{text-align:left;padding:14px 16px;border-radius:18px;min-height:96px}
+.syl{font-size:21px;letter-spacing:.02em}.syl .s{color:var(--rose);font-weight:800;text-transform:uppercase}
+.dots{display:flex;gap:5px;align-items:center;margin-top:8px}
+.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--soft)}.dots i.S{width:22px;height:22px;background:var(--rose);border-color:var(--rose)}
+.wcard .meta{font-size:13px;color:var(--soft);font-weight:500;margin-top:6px}
+.into{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:14px}
+.arrow{font-size:28px;color:var(--rose);font-weight:700}
+h3.sub{font-size:24px;margin:30px 0 4px}
+</style>
+<section class="view band" id="v-stress"><div class="wrap">
+  <div class="sec-h"><div><h2>Word stress, sentence stress and intonation</h2><p class="muted">For every new word, teach two things: how many syllables, and which one is stressed. Big circle = stressed syllable.</p></div></div>
+  <div class="help"><b>¿Cómo se usa?</b><ol><li>Toca una palabra para escucharla. El círculo grande es la sílaba fuerte.</li><li>Más abajo hay 2 juegos y un ritmo para cantar con la clase.</li></ol></div>
+  <div class="words" id="wordsOut"></div>
+  <div class="quiz" id="sgame">
+    <h3>Game: tap the stressed syllable</h3>
+    <p>Listen to the word, then tap the strong syllable.</p>
+    <div class="opts" id="sgOpts"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="sgPlay" style="background:var(--gold);border-color:var(--gold);color:#4A1E36">Hear again</button>
+      <button id="sgNext" style="background:transparent;color:#fff;border-color:#7a4a63">Next word</button>
+      <span class="score" id="sgScore">Score 0 / 0</span>
+    </div>
+  </div>
+  <h3 class="sub">Rhythm drill: chant to the beat</h3>
+  <p class="muted" style="margin:0 0 12px">Each line takes the same 4 beats, even as it gets longer. The small words squeeze in between the strong ones.</p>
+  <style>.rh{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,3vw,30px);text-align:center}
+  .beats{display:flex;justify-content:center;gap:14px;margin:10px 0 18px}.beats i{width:34px;height:34px;border-radius:50%;background:var(--line);transition:transform .1s,background .1s}.beats i.on{background:var(--rose);transform:scale(1.35)}
+  .rline{font-size:clamp(20px,3.4vw,32px);min-height:2.6em;line-height:1.3}.rline b{color:var(--rose);display:inline-block;margin:0 .15em;transition:transform .1s}.rline b.on{transform:scale(1.3);color:var(--gold)}
+  .rctl{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;align-items:center;margin-top:12px}input[type=range]{accent-color:var(--rose);width:150px}</style>
+  <div class="rh"><div class="beats" id="beats"><i></i><i></i><i></i><i></i></div><div class="rline" id="rline">Press start and chant along.</div>
+    <div class="rctl"><button class="btn" id="rStart">Start</button><label class="small">Speed <input type="range" id="bpm" min="50" max="110" value="72"> <span id="bpmV">72</span> bpm</label></div></div>
+  <h3 class="sub">Sentence stress changes meaning</h3>
+  <p class="muted" style="margin:0 0 12px">Say the same sentence and stress a different word each time. Ask: what does the speaker mean?</p>
+  <div class="card"><div class="chips" id="stressSent"></div><p id="stressMean" style="margin:14px 0 0;font-size:18px"></p></div>
+  <h3 class="sub">Questions: up or down?</h3>
+  <p class="muted" style="margin:0 0 4px">Yes/no questions go up ➚. Information questions go down ➘. Use your hand or draw the arrow.</p>
+  <div class="quiz" style="margin:14px 0 6px"><h3>Game: up or down?</h3><p>Listen to the question. Does the voice go up or down at the end?</p>
+    <div style="font-size:clamp(22px,3.4vw,32px);font-weight:700;color:#fff;margin-top:8px" id="igQ"></div>
+    <div class="opts" id="igOpts"><button data-i="➚">➚ Up</button><button data-i="➘">➘ Down</button></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center"><button class="btn" id="igPlay" style="background:var(--gold);border-color:var(--gold);color:#4A1E36">Hear again</button><button id="igNext" style="background:transparent;color:#fff;border-color:#7a4a63">Next question</button><span class="score" id="igScore">Score 0 / 0</span></div></div>
+  <div class="into" id="intoOut"></div>
+</div></section>
+
+<section class="view band" id="v-linking"><div class="wrap">
+  <div class="sec-h"><div><h2>Connected speech: "Tricktation"</h2><p class="muted">When words link, the borders between them disappear. Play a phrase, students write what they hear, then compare.</p></div></div>
+  <div class="help"><b>¿Cómo se usa?</b><ol><li>Toca <b>Play phrase</b>.</li><li>Los alumnos escriben lo que escuchan en su cuaderno.</li><li>Toca la opción que eligieron para ver si es correcta.</li></ol></div>
+  <div class="quiz" style="margin-top:0">
+    <h3>Write what you hear</h3>
+    <p>Each phrase has a twin that sounds almost the same. Which one did the voice say?</p>
+    <div class="opts" id="trickOpts"></div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+      <button class="btn" id="trickPlay" style="background:var(--gold);border-color:var(--gold);color:#4A1E36">Play phrase</button>
+      <button id="trickNext" style="background:transparent;color:#fff;border-color:#7a4a63">New phrase</button>
+      <span class="score" id="trickScore">Score 0 / 0</span>
+    </div>
+  </div>
+  <h3 class="sub">Four ways words link</h3>
+  <div class="grid" id="linkOut" style="margin-top:12px"></div>
+  <h3 class="sub">"How many words?"</h3>
+  <p style="margin:0 0 12px">Play a fast phrase. Students count the words, write it down and draw the links.</p>
+  <div class="chips" id="countOut"></div>
+</div></section>
+
+<style>.qs{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-bottom:24px}
+.qs .card{background:var(--plum);color:#fff;border:0}.qs .card b{font-family:"Playfair Display",serif;font-size:22px;display:block;color:#fff}.qs span{color:#F0DCE4}
+.tips .card h3{font-size:19px;margin-bottom:4px}.tips .card p{margin:4px 0 0}</style>
+<section class="view band" id="v-coach"><div class="wrap">
+  <div class="sec-h"><div><h2>Teach like a coach</h2><p class="muted">Pronunciation is physical, not mental. Help students notice how their mouth moves and feels (proprioception).</p></div></div>
+  <div class="help"><b>¿Qué hay aquí?</b> Trucos físicos para enseñar pronunciación: los alumnos aprenden sintiendo y viendo cómo se mueve la boca.</div>
+  <div class="qs">
+    <div class="card"><b>What am I doing with my mouth?</b><span>Lips, tongue, teeth, jaw.</span></div>
+    <div class="card"><b>What does it look like?</b><span>Mirror, selfie camera, copy the teacher.</span></div>
+    <div class="card"><b>How does it feel?</b><span>Vibration, air, tension, length.</span></div>
+  </div>
+  <div class="grid tips" id="tipsOut"></div>
+</div></section>
+
+<style>
+.gchips button{min-width:64px;font-size:18px}
+.gx{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));margin-top:20px}
+.gx .card h3{font-size:21px;margin:6px 0}.gx ol{padding-left:20px;margin:8px 0 12px}.gx li{margin:4px 0}
+.gx .go{display:inline-block;margin-top:10px;margin-left:8px;color:var(--rose);font-weight:700}
+.focus{display:inline-block;background:rgba(255,255,255,.75);color:#4A1E36;font-weight:700;font-size:13px;border-radius:999px;padding:2px 10px;margin-left:6px}
+</style>
+<section class="view band" id="v-grades"><div class="wrap">
+  <div class="sec-h"><div><h2>Ejercicios para mi clase</h2><p class="muted">Elige el grado. Cada ejercicio tiene pasos, un ejemplo para escuchar y un timer.</p></div></div>
+  <div class="help"><b>¿Cómo se usa?</b><ol><li>Toca el grado de tu clase.</li><li>Elige un ejercicio y sigue los pasos.</li><li>Toca <b>Hear</b> para escuchar el ejemplo y <b>Start timer</b> para empezar.</li></ol></div>
+  <div class="chips gchips" id="gradeChips"></div>
+  <div class="gx" id="gradeOut"></div>
+</div></section>
+</main>
+
+<footer class="band" style="background:var(--alt);border-top:1px solid var(--line)"><div class="wrap small muted">
+  <b style="color:var(--ink)">Made by Miss Cinthya</b> · Cinthya's Hub — Educación que inspira, ideas que transforman.<br>
+  Content based on the English Pronunciation Workshop by Paula Runnals, MA, English Language Fellow Bolivia, for Saint Andrews teachers. Audio uses your device's built-in voices.
+</div></footer>
+<canvas id="fx"></canvas><div id="toast" role="status"></div>
+<div id="teams" role="group" aria-label="Team scores"><button id="tA" class="turn">Team A · 0</button><button id="tB">Team B · 0</button><button class="x" id="tR" title="Reset scores">↺</button></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spk='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+let rate=0.95,lang='en-US';
+function say(t,el){try{const s=window.speechSynthesis;if(!s)return;s.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=rate;const v=s.getVoices().find(v=>v.lang===lang)||s.getVoices().find(v=>v.lang.startsWith('en'));if(v)u.voice=v;
+ if(el){const ws=t.split(' ');el.innerHTML=ws.map(w=>`<span class="w">${esc(w)}</span>`).join(' ');const sp=el.querySelectorAll('.w'),st=[];let c=0;ws.forEach(w=>{st.push(c);c+=w.length+1});
+  u.onboundary=e=>{if(e.name&&e.name!=='word')return;let i=0;st.forEach((x,j)=>{if(e.charIndex>=x)i=j});sp.forEach((x,j)=>x.classList.toggle('hl',j===i))};u.onend=()=>sp.forEach(x=>x.classList.remove('hl'))}
+ s.speak(u)}catch(e){}}
+const sayBtn=(t,label,k)=>`<button class="say" data-say="${esc(t)}"${k?` data-k="${k}"`:''}>${spk}${esc(label||t)}</button>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)say(b.dataset.say,b.dataset.k&&document.getElementById(b.dataset.k))});
+
+/* Sound effects, confetti, teams, streaks */
+let ac=null,sfxOn=true,streak=0;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function tone(f,d,w,delay){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+(delay||0);o.type=w||'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const sfx=ok=>{if(!sfxOn)return;ok?(tone(660,.15,'triangle'),tone(880,.15,'triangle',.1),tone(1175,.25,'triangle',.2)):tone(180,.3,'sawtooth')};
+const fx=$('#fx'),cx=fx.getContext('2d');let parts=[],raf=0;
+function confetti(el){if(reduce)return;fx.width=innerWidth;fx.height=innerHeight;const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0};const cols=['#9C3D63','#D4A24C','#4A1E36','#F7E6EA','#e07fa5'];
+ for(let i=0;i<70;i++)parts.push({x:r.left+r.width/2,y:r.top+r.height/2,vx:(Math.random()-.5)*12,vy:-Math.random()*11-3,c:cols[i%5],s:5+Math.random()*6,a:Math.random()*6,l:70});if(!raf)loop()}
+function loop(){cx.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.l-->0);parts.forEach(p=>{p.vy+=.4;p.x+=p.vx;p.y+=p.vy;p.a+=.2;cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.fillStyle=p.c;cx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);cx.restore()});raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cx.clearRect(0,0,fx.width,fx.height)}
+let tt0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt0);tt0=setTimeout(()=>t.classList.remove('on'),1600)}
+const team={on:false,s:[0,0],turn:0};
+function drawTeams(){$('#tA').textContent=`Team A · ${team.s[0]}`;$('#tB').textContent=`Team B · ${team.s[1]}`;$('#tA').classList.toggle('turn',team.turn===0);$('#tB').classList.toggle('turn',team.turn===1)}
+function result(ok,el){sfx(ok);if(el){el.classList.remove('pop','shake');void el.offsetWidth;el.classList.add(ok?'pop':'shake')}
+ if(ok){confetti(el);streak++;if(streak>1&&streak%3===0)toast(`${streak} in a row! Amazing!`)}else streak=0;
+ if(team.on){if(ok)team.s[team.turn]++;team.turn=1-team.turn;drawTeams();toast(`Team ${team.turn?'B':'A'}'s turn`)}}
+document.addEventListener('click',e=>{if(e.target.id==='teamBtn'){team.on=!team.on;e.target.setAttribute('aria-pressed',team.on);$('#teams').classList.toggle('on',team.on);drawTeams()}if(e.target.id==='sfxBtn'){sfxOn=!sfxOn;e.target.setAttribute('aria-pressed',sfxOn);e.target.textContent=sfxOn?'Sounds on':'Sounds off'}});
+$('#tA').onclick=()=>{team.turn=0;drawTeams()};$('#tB').onclick=()=>{team.turn=1;drawTeams()};$('#tR').onclick=()=>{team.s=[0,0];team.turn=0;drawTeams()};
+
+/* Timers */
+const timers=new Map();
+function startTimer(b){const card=b.closest('.card'),bar=card.querySelector('.tbar'),fill=bar.querySelector('i'),total=+b.dataset.sec*60;
+ if(timers.has(b)){clearInterval(timers.get(b));timers.delete(b);b.classList.remove('run');b.textContent='Start timer';bar.style.display='none';return}
+ let left=total;bar.style.display='block';fill.style.width='0';b.classList.add('run');tone(523,.12);
+ const tick=()=>{left--;fill.style.width=(100*(total-left)/total)+'%';b.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')} · Stop`;
+  if(left<=0){clearInterval(timers.get(b));timers.delete(b);b.classList.remove('run');b.textContent="Time's up! Restart";tone(784,.3);tone(1047,.5,'sine',.3);confetti(b)}};
+ b.textContent=`${Math.floor(left/60)}:00 · Stop`;timers.set(b,setInterval(tick,1000))}
+document.addEventListener('click',e=>{const b=e.target.closest('.timer');if(b)startTimer(b)});
+document.querySelectorAll('[data-rate]').forEach(b=>b.onclick=()=>{rate=+b.dataset.rate;document.querySelectorAll('[data-rate]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('#accent').onclick=e=>{lang=lang==='en-US'?'en-GB':'en-US';e.target.textContent=lang==='en-US'?'US accent':'UK accent';e.target.setAttribute('aria-pressed',lang==='en-GB')};
+
+/* Features */
+const F=[
+ ['Vowel & consonant sounds','Phonemes are single sounds. American English has 16 vowel and 24 consonant sounds. Vowel length matters more than vowel quality.','feet, fit','Show the mouth: open for vowels, lips or tongue block the air for consonants.'],
+ ['Word stress','One syllable in a word is louder, longer and clearer. Stress can change the word.','fifteen, fifty','Teach number of syllables + stressed syllable with every new word.'],
+ ['Sentence stress','Content words, question words and negatives carry the stress. Key for listening.','David has been living in the city for a month.','Say only the stressed words: "David living city month". Can students still understand?'],
+ ['Rhythm','English is stress-timed: stressed syllables come at regular beats. Spanish is syllable-timed.','You and me and him and her','Clap the beat. Extra small words do not add time, they get squeezed.'],
+ ['Schwa and reductions','/ə/ is the most common English vowel. Any vowel can become schwa when unstressed: for, the, a, to, can.','The presentation is about pronunciation.','Count the schwas together. Students tend to over-pronounce every vowel.'],
+ ['Thought groups & pausing','Words that go together form a chunk, with a short pause and a focus word.','The first item, on our agenda, is to address parking.','Mark chunks with / before reading aloud or presenting.'],
+ ['Connected speech','Words link together: consonant to vowel, vowel to vowel, same sounds, disappearing sounds.','The man is in our house.','Draw links ‿ between words. This is why English sounds "fast".'],
+ ['Intonation','The voice rises and falls. Yes/no questions go up, information questions go down.','Do you work? Where do you work?','Use arrows ➚ ➘ and hand gestures.']];
+$('#featOut').innerHTML=F.map((f,i)=>`<div class="card"><h3>${f[0]}</h3><p>${f[1]}</p><p id="kf${i}" style="font-size:18px;font-weight:600">${esc(f[2])}</p><p>${sayBtn(f[2],'Hear it',`kf${i}`)}</p><details class="tip"><summary style="cursor:pointer;font-weight:700;color:var(--rose)">Show me a classroom idea</summary><p style="margin:6px 0 0">${f[3]}</p></details></div>`).join('');
+
+/* Sound lab */
+const P=[
+ {k:'/b/ vs /v/',how:'/b/: closed lips. /v/: top teeth on bottom lip. Block the lips with a finger or pen so students can\'t close them for /v/.',w:[['berry','very'],['ban','van'],['best','vest'],['boat','vote']]},
+ {k:'/s/ vs /z/',how:'/s/ is voiceless, /z/ is voiced. Hand on the throat: /z/ buzzes, /s/ doesn\'t.',w:[['sip','zip'],['place','plays'],['Sue','zoo'],['bus','buzz']]},
+ {k:'Long /iː/ vs short /ɪ/',how:'Length matters. Stretch a rubber band for the long /iː/, a tiny pull for /ɪ/. Smile for /iː/.',w:[['feet','fit'],['cheap','chip'],['sheep','ship'],['leave','live']]},
+ {k:'Diphthongs',how:'Two vowels glide into one long sound. Copy the jaw movement and watch it in a mirror or selfie camera.',w:[['late','light'],['main','mine'],['toy','tie'],['now','no']]}];
+$('#pairsOut').innerHTML=P.map(p=>`<div class="card"><h3 style="font-size:22px">${p.k}</h3><div class="pr">${p.w.map(x=>sayBtn(x[0])+sayBtn(x[1])).join('<span style="width:100%;height:0"></span>')}</div><p class="small" style="margin:0"><b>Coach it:</b> ${p.how}</p></div>`).join('');
+let qs=0,qPair,qAns,qDone=false,qr=0,qt=0;
+$('#quizSets').innerHTML=P.map((p,i)=>`<button data-q="${i}" aria-pressed="${i===0}" style="background:transparent;color:#fff;border-color:#7a4a63">${p.k}</button>`).join('');
+function newQ(){const w=P[qs].w;qPair=w[Math.floor(Math.random()*w.length)];qAns=qPair[Math.random()<.5?0:1];qDone=false;
+ $('#quizOpts').innerHTML=qPair.map(x=>`<button data-a="${esc(x)}">${esc(x)}</button>`).join('')}
+$('#quizSets').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;qs=+b.dataset.q;document.querySelectorAll('#quizSets button').forEach(x=>{const on=x===b;x.setAttribute('aria-pressed',on);x.style.background=on?'var(--rose)':'transparent'});newQ()});
+$('#quizOpts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||qDone)return;qDone=true;qt++;if(b.dataset.a===qAns){qr++;b.classList.add('good');result(true,b)}else{b.classList.add('no');result(false,b);[...document.querySelectorAll('#quizOpts button')].find(x=>x.dataset.a===qAns).classList.add('good')}$('#quizScore').textContent=`Score ${qr} / ${qt}`});
+$('#quizPlay').onclick=()=>say(qAns);$('#quizNext').onclick=()=>{newQ();say(qAns)};
+document.querySelector('#quizSets button').style.background='var(--rose)';newQ();
+
+/* -ed sorter */
+const ED={t:['picked','wished','touched','missed','laughed','dropped'],d:['played','dreamed','grabbed','loved','refused','warned'],id:['waited','rested','invited','added','ended','avoided']};
+let deck=[],di=0,sorted={t:[],d:[],id:[]},edR=0;
+function edStart(){deck=Object.entries(ED).flatMap(([k,a])=>a.map(v=>[v,k])).sort(()=>Math.random()-.5);di=0;edR=0;sorted={t:[],d:[],id:[]};edShow();$('#edFb').textContent=''}
+function edShow(){const done=di>=deck.length;$('#edVerb').textContent=done?'Well done!':deck[di][0];$('#edCount').textContent=done?`${edR} of ${deck.length} correct`:`Verb ${di+1} of ${deck.length} · ${edR} correct`;
+ $('#edSay').innerHTML=spk+'Hear it';$('#edSay').dataset.say=done?'Well done!':deck[di][0];
+ $('#edCols').innerHTML=['t','d','id'].map(k=>`<div><b>/${k==='id'?'ɪd':k}/</b>${sorted[k].map(esc).join('<br>')}</div>`).join('')}
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(di>=deck.length)return;const [v,k]=deck[di];sorted[k].push(v);
+ if(b.dataset.b===k){edR++;$('#edFb').style.color='var(--ok)';$('#edFb').textContent=`Yes! ${v} ends in /${k==='id'?'ɪd':k}/.`;result(true,b)}else{$('#edFb').style.color='var(--bad)';$('#edFb').textContent=`Not quite: ${v} ends in /${k==='id'?'ɪd':k}/.`;result(false,b)}
+ say(v);di++;edShow();const vb=$('#edVerb');vb.classList.remove('pop');void vb.offsetWidth;vb.classList.add('pop')});
+$('#edReset').onclick=edStart;edStart();
+
+/* Stress */
+const W=[['u','ni','ver','si','ty',2],['tooth','brush',0],['re','spon','si','ble',1],['fif','teen',1],['fif','ty',0],['nine','teen',1],['nine','ty',0],['sci','en','tist',0],['sci','en','ti','fic',2],['de','moc','ra','cy',1],['dem','o','crat','ic',2],['ba','na','na',1],['com','pu','ter',1],['el','e','phant',0],['im','por','tant',1],['pre','sent',0,'a present'],['pre','sent',1,'to present']];
+const WD=W.map(w=>{w=w.slice();const note=typeof w[w.length-1]==='string'?w.pop():'';const s=w.pop();return{syl:w,s,note,word:w.join('')}});
+$('#wordsOut').innerHTML=WD.map(o=>{const w=o.syl,s=o.s,note=o.note;
+ return `<button class="wcard" data-say="${esc(note?note:o.word)}"><div class="syl">${w.map((x,i)=>i===s?`<span class="s">${x}</span>`:x).join('·')}</div><div class="dots">${w.map((x,i)=>`<i class="${i===s?'S':''}"></i>`).join('')}</div><div class="meta">${w.length} syllables${note?' · '+note:''} · tap to hear</div></button>`}).join('');
+let sgW,sgDone=false,sgR=0,sgT=0;
+function sgNew(){const pool=WD.filter(o=>!o.note);sgW=pool[Math.floor(Math.random()*pool.length)];sgDone=false;$('#sgOpts').innerHTML=sgW.syl.map((x,i)=>`<button data-s="${i}">${esc(x)}</button>`).join('')}
+$('#sgOpts').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b||sgDone)return;sgDone=true;sgT++;const ok=+b.dataset.s===sgW.s;if(ok){sgR++;b.classList.add('good')}else{b.classList.add('no');$('#sgOpts').children[sgW.s].classList.add('good')}result(ok,b);$('#sgScore').textContent=`Score ${sgR} / ${sgT}`});
+$('#sgPlay').onclick=()=>say(sgW.word);$('#sgNext').onclick=()=>{sgNew();say(sgW.word)};sgNew();
+/* Rhythm drill */
+const RL=[['You','me','him','her'],['You and','me and','him and','her'],['You and then','me and then','him and then','her'],["You and then it's","me and then it's","him and then it's",'her']];
+let rIv=0,rb=0;
+function rStop(){clearInterval(rIv);rIv=0;$('#rStart').textContent='Start';document.querySelectorAll('#beats i').forEach(x=>x.classList.remove('on'))}
+function rShow(li,bi){$('#rline').innerHTML=RL[li].map((c,j)=>{const [h,...t]=c.split(' ');return `<b class="${j===bi?'on':''}">${h}</b>${t.length?' '+t.join(' '):''}`}).join(' ');document.querySelectorAll('#beats i').forEach((x,j)=>x.classList.toggle('on',j===bi))}
+$('#rStart').onclick=()=>{if(rIv)return rStop();rb=-4;$('#rStart').textContent='Stop';const ms=60000/+$('#bpm').value;
+ rIv=setInterval(()=>{rb++;if(rb<0){tone(rb===-1?880:440,.08,'square');$('#rline').textContent=`Ready… ${-rb}`;return}const li=Math.floor(rb/8),bi=rb%4;if(li>=RL.length){rStop();$('#rline').textContent='Great rhythm! Try it faster.';confetti($('#rStart'));return}tone(bi===0?880:600,.06,'square');rShow(li,bi)},ms)};
+$('#bpm').oninput=e=>{$('#bpmV').textContent=e.target.value;if(rIv){rStop()}};
+/* Intonation game */
+let igQ,igDone=false,igR=0,igT=0;
+function igNew(){igQ=Q[Math.floor(Math.random()*Q.length)];igDone=false;$('#igQ').textContent=igQ[0];$('#igOpts').querySelectorAll('button').forEach(b=>b.className='')}
+$('#igOpts').addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(!b||igDone)return;igDone=true;igT++;const ok=b.dataset.i===igQ[1];if(ok){igR++;b.classList.add('good')}else{b.classList.add('no');$('#igOpts').querySelector(`[data-i="${igQ[1]}"]`).classList.add('good')}result(ok,b);$('#igScore').textContent=`Score ${igR} / ${igT}`;$('#igQ').textContent=`${igQ[0]}  ${igQ[1]}  (${igQ[2]} question)`});
+$('#igPlay').onclick=()=>say(igQ[0]);$('#igNext').onclick=()=>{igNew();say(igQ[0])};
+const SS=[['I','never','said','she','stole','my','money.'],{I:'Someone else said it.',never:'I really didn\'t say it.',said:'Maybe I suggested it, but I didn\'t say it.',she:'Someone else stole it.',stole:'Maybe she borrowed it.',my:'She stole someone else\'s money.','money.':'She stole something else.'}];
+$('#stressSent').innerHTML=SS[0].map(w=>`<button data-w="${w}">${w.replace('.','')}</button>`).join('');
+$('#stressMean').textContent='Tap a word to stress it.';
+$('#stressSent').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;document.querySelectorAll('#stressSent button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ $('#stressSent').querySelectorAll('button').forEach(x=>x.style.cssText=x===b?'background:var(--rose);color:#fff;border-color:var(--rose)':'');
+ $('#stressMean').innerHTML=`<b>${esc(b.dataset.w.replace('.','').toUpperCase())}</b> → ${esc(SS[1][b.dataset.w])}`;
+ say(SS[0].map(w=>w===b.dataset.w?w.toUpperCase()+',':w).join(' '))});
+const Q=[['Can you cook?','➚','Yes/no'],['What\'s your name?','➘','Information'],['Do you work?','➚','Yes/no'],['Where do you work?','➘','Information'],['Is it raining?','➚','Yes/no'],['How old are you?','➘','Information']];
+$('#intoOut').innerHTML=Q.map(q=>`<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:18px">${esc(q[0])}</b><div class="muted small">${q[2]} question</div><div style="margin-top:6px">${sayBtn(q[0],'Hear')}</div></div><span class="arrow" aria-label="${q[1]==='➚'?'rises':'falls'}">${q[1]}</span></div>`).join('');
+igNew();
+
+/* Linking */
+const T=[['an app','a nap'],['an aim','a name'],['grade A','grey day'],['might rain','my train'],['might earn','my turn'],['an ice tea','a nice tea']];
+let tp,ta,td=false,tr=0,tt=0;
+function newT(){tp=T[Math.floor(Math.random()*T.length)];ta=tp[Math.random()<.5?0:1];td=false;$('#trickOpts').innerHTML=tp.map(x=>`<button data-a="${esc(x)}">${esc(x)}</button>`).join('')}
+$('#trickOpts').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||td)return;td=true;tt++;if(b.dataset.a===ta){tr++;b.classList.add('good');result(true,b)}else{b.classList.add('no');result(false,b);[...document.querySelectorAll('#trickOpts button')].find(x=>x.dataset.a===ta).classList.add('good')}$('#trickScore').textContent=`Score ${tr} / ${tt}`});
+$('#trickPlay').onclick=()=>say(ta);$('#trickNext').onclick=()=>{newT();say(ta)};newT();
+const LK=[['Consonant → vowel','The most common link.','It\'s over.','It‿sover'],['Vowel → vowel','A small /y/ or /w/ sound slips in.','You are.','You‿ware'],['Same consonant','Two same sounds become one.','wet towel','we‿towel'],['Disappearing sounds','A sound drops between consonants.','He\'s the last one.','las‿one']];
+$('#linkOut').innerHTML=LK.map(l=>`<div class="card"><h3 style="font-size:20px">${l[0]}</h3><p style="margin:6px 0" class="muted">${l[1]}</p><p style="margin:6px 0;font-size:18px"><b>${esc(l[2])}</b> sounds like <b style="color:var(--rose)">${esc(l[3])}</b></p>${sayBtn(l[2],'Hear')}</div>`).join('');
+$('#countOut').innerHTML=['What do you want to do?','I\'m going to see them.','Can I have a cup of tea?','Did you eat yet?','Let me get it for you.'].map(x=>sayBtn(x,'Phrase '+'•'.repeat(1))).map((h,i)=>h.replace('Phrase •','Phrase '+(i+1))).join('')+`<button id="showCount">Show the phrases</button>`;
+document.addEventListener('click',e=>{if(e.target.id==='showCount'){document.querySelectorAll('#countOut .say').forEach(b=>b.lastChild.textContent=b.dataset.say);e.target.remove()}});
+
+/* Coach tips */
+const TP=[['Rubber band','Stretch it for long vowels like /iː/ in "sheep", a small pull for /ɪ/ in "ship".'],['Hand on throat','Feel the buzz of voiced sounds: /z/, /v/, /d/. No buzz for /s/, /f/, /t/.'],['Finger or pen block','Hold a pen against the lips so they can\'t close: /v/ comes out instead of /b/.'],['Mirror or selfie camera','Students watch their own mouth: open vowels, lip rounding, teeth on lip.'],['Copy the jaw','For open vowels and diphthongs, students copy your jaw movement.'],['Hand signals','Raise your hand on the stressed syllable; draw arrows in the air for intonation.'],['Choral repetition','The whole class repeats together first, then groups, then pairs. Low stress, lots of practice.'],['Make it a routine','Ask yourself every lesson: how can I layer on some pronunciation here? It doesn\'t need to be a separate lesson.']];
+$('#tipsOut').innerHTML=TP.map(t=>`<div class="card"><h3>${t[0]}</h3><p>${t[1]}</p></div>`).join('');
+
+/* Exercises by grade */
+const GR={
+'1°':[['Clap the syllables','Sílabas','Di palabras de animales y aplaudan cada sílaba.|Salten en la sílaba fuerte.|Repitan en coro, primero lento y luego normal.','cat, rabbit, elephant','stress'],
+ ['Lips or teeth?','/b/ y /v/','Muestra la boca: labios cerrados para /b/, dientes sobre el labio para /v/.|Los niños se miran en un espejo o en la cámara.|Di una palabra; ellos muestran "labios" o "dientes".','ball, van, boat, vote','sounds'],
+ ['Hello chant','Ritmo','Aplaude un ritmo constante.|Canten la frase siguiendo los aplausos.|Repitan más rápido.','Hello, hello, how are you? I am fine, and how are you?','stress']],
+'2°':[['Up or down?','Entonación','Dibuja flechas ➚ ➘ en la pizarra.|Las preguntas de sí/no suben; las de información bajan.|Los niños mueven el brazo arriba o abajo al preguntar.','Can you cook? What\'s your name?','stress'],
+ ['Rubber band vowels','/iː/ y /ɪ/','Estira una liga para el sonido largo (sheep).|Un estirón pequeño para el corto (ship).|Di una palabra y los niños estiran su "liga" imaginaria.','sheep, ship, feet, fit','sounds'],
+ ['Clap your name','Sílabas','Cada niño aplaude las sílabas de su nombre.|Busquen compañeros con el mismo patrón.|Marquen la sílaba fuerte con un aplauso más fuerte.','Maria, Daniel, Sofia','stress']],
+'3°':[['Buzz check','/s/ y /z/','Mano en la garganta: /z/ vibra, /s/ no.|Lee plurales y los niños dicen si sienten la vibración.|Agrega el sonido extra /ɪz/: buses, boxes.','cats, dogs, buses','sounds'],
+ ['Stress circles','Acento','Escribe palabras nuevas del tema.|Los niños cuentan las sílabas y dibujan círculos (el grande es el fuerte).|Repitan en coro con señal de mano.','banana, computer, elephant','stress'],
+ ['Swat the word','Pares mínimos','Escribe pares en la pizarra: berry / very.|Dos niños con matamoscas: di una palabra.|El primero que toca la correcta gana un punto.','berry, very, sip, zip','sounds']],
+'4°':[['-ed sort','Terminaciones -ed','Los niños escriben 3 oraciones de lo que hicieron ayer.|Al leerlas, clasifica los verbos en la pizarra: /t/, /d/, /ɪd/.|Enseña la regla y repitan en coro.','I walked, I played, I visited','ed'],
+ ['Robot vs English','Ritmo','Lee una oración como robot (todas las sílabas iguales).|Luego léela con ritmo inglés (palabras importantes fuertes).|¿Cuál suena más natural?','I like to eat pizza with my friends.','stress'],
+ ['Tricktation','Palabras unidas','Di una frase como "an ice tea".|Los niños escriben lo que escuchan.|Muestra la gemela: "a nice tea". ¡Sorpresa!','an ice tea, a nice tea','linking']],
+'5°':[['Thought groups','Pausas','Antes de leer en voz alta, marquen los grupos de palabras con /.|Subrayen la palabra importante de cada grupo.|Lean haciendo una pausa corta en cada /.','The first item / on our agenda / is to address parking.','stress'],
+ ['Schwa hunt','Schwa /ə/','Escribe palabras del tema.|Los alumnos buscan las vocales débiles que suenan "uh".|Repitan con la vocal débil corta y relajada.','banana, today, about, problem','stress'],
+ ['Stress changes meaning','Acento en la oración','Escribe: I never said she stole my money.|Dila acentuando una palabra distinta cada vez.|Los alumnos explican qué quiere decir cada versión.','I never said she stole my money.','stress']],
+'6°':[['New vocabulary','Acento y sílabas','Con cada palabra nueva enseña: cuántas sílabas, cuál es fuerte y dónde está la schwa.|Dibujen el patrón en el cuaderno.|Confirmen en YouGlish con otros acentos.','fifteen, fifty, responsible','stress'],
+ ['How many words?','Palabras unidas','Di una frase rápida.|Los alumnos cuentan cuántas palabras escuchan.|La escriben y dibujan las uniones ‿.','What do you want to do?','linking'],
+ ['30-second shadowing','Fluidez','Elige un audio corto con transcripción.|Marquen acentos, pausas y uniones.|Practiquen en parejas y presenten a la clase.','Does it really matter whether people speak with an accent?','stress']]};
+const PL={stress:'Practicar en la app →',sounds:'Practicar en la app →',ed:'Practicar en la app →',linking:'Practicar en la app →'};
+let gcur='4°';
+function drawGrades(){$('#gradeChips').innerHTML=Object.keys(GR).map(g=>`<button aria-pressed="${g===gcur}" data-g="${g}">${g}</button>`).join('')+'<span class="muted small" style="align-self:center">Primaria</span>';
+ $('#gradeOut').innerHTML=GR[gcur].map(x=>`<div class="card"><span class="mins">${x[0]==='30-second shadowing'?'10 min':'5 min'}</span><span class="focus">${esc(x[1])}</span><h3>${esc(x[0])}</h3><ol>${x[2].split('|').map(s=>`<li>${esc(s)}</li>`).join('')}</ol><div class="ex"><b>${esc(x[3])}</b>${sayBtn(x[3],'Hear')}</div><button class="timer" data-sec="${x[0]==='30-second shadowing'?10:5}">Start timer</button><a class="go" href="#${x[4]}">${PL[x[4]]}</a><div class="tbar"><i></i></div></div>`).join('')}
+$('#gradeChips').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gcur=b.dataset.g;drawGrades()}});
+drawGrades();
+/* Routing */
+const views=['features','coach','sounds','ed','stress','linking','grades'];
+const G=[['features',['features','coach']],['sounds',['sounds','ed','stress','linking']],['grades',['grades']]];
+const SUB={features:'Los 8 rasgos',coach:'Cómo enseñarlo',sounds:'Sonidos',ed:'Terminaciones -ed',stress:'Acento y ritmo',linking:'Palabras unidas'};
+const tools=document.createElement('span');tools.className='tools';tools.innerHTML='<button id="teamBtn" aria-pressed="false">Team mode</button><button id="sfxBtn" aria-pressed="true">Sounds on</button>';
+function route(){const h=location.hash.slice(1),v=views.includes(h)?h:'features';views.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ const g=G.find(x=>x[1].includes(v));document.querySelectorAll('#tabs a').forEach(a=>{const on=a.getAttribute('href')==='#'+g[0];if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ $('#teams').style.visibility=g[0]==='sounds'?'visible':'hidden';const sn=$('#subnav');if(g[1].length>1){sn.classList.add('on');sn.innerHTML=g[1].map(x=>`<a href="#${x}"${x===v?' aria-current="page"':''}>${SUB[x]}</a>`).join('');if(g[0]==='sounds')sn.appendChild(tools)}else{sn.classList.remove('on');sn.innerHTML=''}}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0)});route();
+try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
+}
+</script>
+<style>
+/* Pastel theme */
+:root{--p1:light-dark(#FFE3EC,#4a2333);--p2:light-dark(#E3F4EA,#1f3b2d);--p3:light-dark(#FFEBD6,#45301c);--p4:light-dark(#E8E1FA,#2f2648);--p5:light-dark(#DDF0FB,#1c3443);--p6:light-dark(#FFF6CC,#433b16);--bg:light-dark(#FFF9F7,#1f0e18)}
+header{background:linear-gradient(120deg,light-dark(#FFE3EC,#3a1a2b),light-dark(#E8E1FA,#2a2140) 55%,light-dark(#DDF0FB,#1c3443));color:var(--ink)}
+header h1{color:var(--ink)}header p{color:var(--soft)}.voice{color:var(--ink)}
+.voice button{color:var(--ink);border-color:light-dark(#d9c3cf,#6b4a5c);background:rgba(255,255,255,.35)}
+.grid>.card:nth-child(6n+1),.layer>.card:nth-child(6n+1),.words>.wcard:nth-child(6n+1),.into>.card:nth-child(6n+1),.gx>.card:nth-child(6n+1){background:var(--p1)}
+.grid>.card:nth-child(6n+2),.layer>.card:nth-child(6n+2),.words>.wcard:nth-child(6n+2),.into>.card:nth-child(6n+2),.gx>.card:nth-child(6n+2){background:var(--p2)}
+.grid>.card:nth-child(6n+3),.layer>.card:nth-child(6n+3),.words>.wcard:nth-child(6n+3),.into>.card:nth-child(6n+3),.gx>.card:nth-child(6n+3){background:var(--p3)}
+.grid>.card:nth-child(6n+4),.layer>.card:nth-child(6n+4),.words>.wcard:nth-child(6n+4),.into>.card:nth-child(6n+4),.gx>.card:nth-child(6n+4){background:var(--p4)}
+.grid>.card:nth-child(6n+5),.layer>.card:nth-child(6n+5),.words>.wcard:nth-child(6n+5),.into>.card:nth-child(6n+5),.gx>.card:nth-child(6n+5){background:var(--p5)}
+.grid>.card:nth-child(6n),.layer>.card:nth-child(6n),.words>.wcard:nth-child(6n),.into>.card:nth-child(6n),.gx>.card:nth-child(6n){background:var(--p6)}
+.ex{background:rgba(255,255,255,.6)}:root[data-theme=dark] .ex{background:rgba(0,0,0,.2)}
+.card{border-color:transparent}
+.spin{background:var(--p4);color:var(--ink)}.spin h2{color:var(--ink)}.spin p{color:var(--soft)}
+.quiz{background:var(--p5);color:var(--ink)}.quiz h3{color:var(--ink)}.quiz p{color:var(--soft)}
+.quiz button:not(.btn):not([aria-pressed=true]){color:var(--ink)!important;border-color:light-dark(#b9d3e3,#3d5e72)!important}
+.quiz .opts button{background:#fff!important;color:#4A1E36!important}.quiz .opts button.good{background:#A8E6C1!important}.quiz .opts button.no{background:#FFC2C2!important}
+#v-linking .quiz{background:var(--p1)}#v-stress .quiz{background:var(--p2)}#sgame{background:var(--p3)!important}
+#igQ{color:var(--ink)!important}.score{color:var(--rose)}
+.qs .card:nth-child(1){background:var(--p1)}.qs .card:nth-child(2){background:var(--p4)}.qs .card:nth-child(3){background:var(--p2)}
+.qs .card b{color:var(--ink)}.qs span{color:var(--soft)}
+.rh{background:var(--p6)}.cols div{background:rgba(255,255,255,.65)}:root[data-theme=dark] .cols div{background:rgba(0,0,0,.2)}
+.edgame .card:first-child{background:var(--p4)}.edgame .card:last-child{background:var(--p2)}
+.bins button{background:#fff;color:#4A1E36}.bins button:nth-child(1){background:#FFE3EC}.bins button:nth-child(2){background:#DDF0FB}.bins button:nth-child(3){background:#FFF6CC}
+.why .card:first-child{background:var(--p5)}.why .card:last-child{background:var(--p6)}
+.mins{background:#fff}
+footer{background:linear-gradient(120deg,var(--p2),var(--p5))!important}
+</style>
+</body>
+</html>
