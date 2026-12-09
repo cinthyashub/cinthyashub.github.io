@@ -289,6 +289,13 @@ h1.soft em{font-style:normal;color:var(--gold)}
 .soon-f span{color:var(--muted);font-size:.98rem}
 
 /* diario */
+.yt{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;border-radius:var(--r);overflow:hidden;cursor:pointer;background:#2A0F1F;box-shadow:0 22px 50px rgba(74,30,54,.28)}
+.yt img,.yt iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0;display:block}
+.yt .yt-play{position:absolute;left:50%;top:50%;width:88px;height:62px;transform:translate(-50%,-50%);border-radius:18px;background:#FF0033;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s}
+.yt .yt-play::before{content:"";border-style:solid;border-width:14px 0 14px 24px;border-color:transparent transparent transparent #fff;margin-left:6px}
+.yt:hover .yt-play{transform:translate(-50%,-50%) scale(1.1)}
+.cuento{display:grid;grid-template-columns:1.25fr 1fr;gap:2rem;align-items:center;margin-top:1rem}
+@media (max-width:820px){.cuento{grid-template-columns:1fr}}
 .vid{border-radius:var(--r);overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.18);background:#0B1030}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:16/9}
 .dwa{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -544,6 +551,15 @@ footer .btn{background:#FFFFFF;color:#4A1E36}
         </div>
       </div>
       <div class="vid"><video src="video-dwa.mp4" poster="video-poster.jpg" controls playsinline preload="none" width="1280" height="720"></video></div>
+      <div class="cuento" id="cuento-mateo">
+        <button class="yt" type="button" data-yt="gkADSBmGWwU" aria-label="Ver el cuento El niño que escondía los libros en YouTube"><img src="yt-nino-libros.jpg" alt="Miniatura del cuento El niño que escondía los libros: Mateo vuela como un cóndor entre confeti" loading="lazy" width="1280" height="720"><span class="yt-play" aria-hidden="true"></span></button>
+        <div class="stack" style="gap:.9rem">
+          <span class="eyebrow">Cuento animado</span>
+          <h3 style="font-size:1.7rem">El niño que <em>escondía los libros</em></h3>
+          <p>Mateo tenía ocho años y le daba miedo leer, hasta que su maestra llegó con el diario DWA. Un cuento para conversar en clase o en casa: hay niños que no odian leer, todavía no encontraron su manera de hacerlo.</p>
+          <a class="wk-link" href="https://www.youtube.com/watch?v=gkADSBmGWwU" target="_blank" rel="noopener">Verlo en YouTube →</a>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -963,6 +979,7 @@ footer .btn{background:#FFFFFF;color:#4A1E36}
     <div class="wrap">
       <div class="stack prose head"><span class="eyebrow">Escritura y DUA</span><h2>Varias formas de <em>entrar y de mostrar</em></h2><p class="lead">Apps y tableros que ofrecen opciones para planificar, escribir y demostrar lo aprendido.</p></div>
       <div class="works">
+        <article class="wk"><a href="https://www.youtube.com/watch?v=gkADSBmGWwU" target="_blank" rel="noopener" aria-label="Ver El niño que escondía los libros en YouTube"><img class="wk-plain" src="yt-nino-libros.jpg" alt="" loading="lazy" width="960" height="600"></a><span class="wk-tag">Cuento animado · Video</span><h3>El niño que escondía los libros</h3><p>Guion y animación de un cuento sobre Mateo, un niño que le tenía miedo a leer, y cómo el diario DWA le dio su propia manera de hacerlo: dibujar, escribir y actuar.</p><a class="wk-link" href="https://www.youtube.com/watch?v=gkADSBmGWwU" target="_blank" rel="noopener">Ver el video →</a></article>
         <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="10" aria-label="Ver captura de Animal Story Lab"><img src="pf-storylab.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Escritura guiada</span><h3>Animal Story Lab</h3><p>Paso a paso para planificar, leer un modelo, corregir y escribir una historia con diálogo.</p></article>
         <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="11" aria-label="Ver captura de Dino Story Egg"><img src="pf-dino.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Adaptación curricular</span><h3>Dino Story Egg</h3><p>Escritura narrativa con apoyos visuales y metas cortas: cada paso hace crecer el huevo hasta que nace el dinosaurio.</p></article>
         <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="17" aria-label="Ver captura de Michael's Story Stage"><img src="pf-michael.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Adaptación curricular</span><h3>Michael's Story Stage</h3><p>Escritura narrativa adaptada al interés de un estudiante por la música: cada paso del cuento gana una letra hasta abrir el telón. Con audio y apoyo en español.</p></article>
@@ -1605,6 +1622,16 @@ h2.seen em{background-size:100% .09em}
 </script>
 
 <!-- Estadísticas de visitas (GoatCounter): cuenta cada sección vista y los clics en WhatsApp -->
+<script>
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".yt[data-yt]"); if(!b||b.querySelector("iframe")) return;
+  const f=document.createElement("iframe");
+  f.src="https://www.youtube-nocookie.com/embed/"+b.dataset.yt+"?autoplay=1&rel=0&playsinline=1";
+  f.title="El niño que escondía los libros"; f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen"; f.allowFullscreen=true;
+  b.replaceChildren(f);
+  if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:"video-"+b.dataset.yt,title:"Video: El niño que escondía los libros",event:true});
+});
+</script>
 <script>
 window.goatcounter={no_onload:true};
 (function(){
