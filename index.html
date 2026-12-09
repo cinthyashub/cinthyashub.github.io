@@ -1600,5 +1600,24 @@ h2.seen em{background-size:100% .09em}
 })();
 </script>
 
+<!-- Estadísticas de visitas (GoatCounter): cuenta cada sección vista y los clics en WhatsApp -->
+<script>
+window.goatcounter={no_onload:true};
+(function(){
+  let last="";
+  const gc=()=>window.goatcounter&&window.goatcounter.count?window.goatcounter:null;
+  function cur(){ const v=document.querySelector("[data-view]:not([hidden])"); return "/"+(v?v.dataset.view:"inicio"); }
+  function hit(){ const p=cur(), g=gc(); if(!g||p===last) return; last=p; g.count({path:p,title:"Cinthya's Hub · "+p.slice(1)}); }
+  window.gcReady=hit;
+  document.addEventListener("click",e=>{
+    if(e.target.closest("[data-nav]")) setTimeout(hit,60);
+    const w=e.target.closest("[data-wa]"), g=gc();
+    if(w&&g) g.count({path:"whatsapp-"+w.dataset.wa,title:"WhatsApp: "+w.dataset.wa,event:true});
+  });
+  addEventListener("hashchange",()=>setTimeout(hit,60));
+  addEventListener("popstate",()=>setTimeout(hit,60));
+})();
+</script>
+<script data-goatcounter="https://cinthyahub.goatcounter.com/count" async src="https://gc.zgo.at/count.js" onload="window.gcReady&&window.gcReady()"></script>
 </body>
 </html>
