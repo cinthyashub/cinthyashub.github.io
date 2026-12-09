@@ -1,0 +1,294 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>¡Aprende inglés con una historia!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* each month has its own colour, rose to peach across the year; same night world as La historia de Clara: plum ground, rose A1, gold A2, ice B1
+   VOICE everyday: learning, study habit
+   IDEA a wall year-planner: every day a square you tick, months as colour blocks, levels as colour families
+   PICTURE the full year drawn as 365 clickable squares (weeks as columns), filled up to "today"
+   COLOUR white ground, near-black ink, postbox red (A1), cobalt (A2), green (B1), sunflower for today
+   TYPE Familjen Grotesk display + Inter text
+   LAYOUT title row with progress controls; year grid full width under it; then tabs and the chosen view */
+:root{color-scheme:dark;--bg:#17121c;--ink:#f3ece6;--mute:#b9aeb8;--line:#3a3042;--soft:#211a28;--a1:#f28b8b;--a2:#f0c27b;--b1:#8fd3e0;--sun:#ffffff;--lock:#3a3042}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(22px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h3{font-size:20px}
+p{margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end}
+.lead{color:var(--mute);margin-top:10px;max-width:60ch}
+.logo{display:inline-flex;gap:10px;align-items:center;font:600 21px/1 Fraunces,Georgia,serif;color:var(--ink);margin-bottom:22px}
+.logo img{width:56px;height:56px;flex:none;border-radius:50%;box-shadow:0 4px 18px rgba(242,139,139,.35)}
+.logo i{color:var(--a1);font-weight:500}
+.hero{background:linear-gradient(180deg,rgba(23,18,28,.1) 0%,rgba(23,18,28,.3) 45%,rgba(23,18,28,.8) 82%,#17121c 100%),url(img/fondo-calendario.webp) center 70%/cover no-repeat #17121c;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(22px,3vw,44px))}
+.tagl{font:italic 500 clamp(20px,2.4vw,26px)/1.3 Fraunces,Georgia,serif;color:var(--a1);margin-top:10px}
+.year{background:rgba(23,18,28,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:16px 16px 12px}
+.cap{font:italic 400 16px Fraunces,Georgia,serif;color:var(--k)}
+.c.done{box-shadow:0 0 8px color-mix(in srgb,var(--k) 45%,transparent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;background:rgba(23,18,28,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{font:600 14px Inter,sans-serif;border:0;background:none;color:var(--ink);padding:10px 14px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.slide{display:grid;gap:2px;font-size:14px;color:var(--mute)}
+.slide b{color:var(--ink);font-size:16px}
+input[type=range]{width:200px;accent-color:var(--a1);height:28px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mute);margin-top:16px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.year{margin-top:14px;overflow-x:auto;padding-bottom:4px}
+.grid{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:minmax(9px,1fr);gap:3px;min-width:560px}
+.c{aspect-ratio:1;border:0;border-radius:3px;padding:0;cursor:pointer;background:var(--k);opacity:.42}
+.c.done{opacity:1}
+.c.today{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--sun)}
+.c.lock{background:var(--lock);opacity:1}
+.c:hover,.c:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.mnames{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(9px,1fr);gap:3px;min-width:560px;font-size:13px;color:var(--mute);margin-bottom:4px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:14px}
+.nav{display:flex;gap:8px;align-items:center}
+.nav button{font:600 15px Inter,sans-serif;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;cursor:pointer;padding:0 12px}
+.nav button:disabled{opacity:.35;cursor:default}
+.pill{display:inline-block;font:600 13px Inter,sans-serif;color:var(--bg);background:var(--k);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:14px;margin-top:22px}
+.mcard{text-align:left;font:inherit;color:inherit;background:linear-gradient(180deg,color-mix(in srgb,var(--k) 16%,var(--soft)),var(--soft) 55%);border:1px solid color-mix(in srgb,var(--k) 35%,var(--line));border-radius:16px;padding:0 18px 16px;overflow:hidden;cursor:pointer;display:grid;gap:8px;align-content:start}
+.mcard:hover{border-color:var(--k);transform:translateY(-2px)}
+.mimg{display:block;width:calc(100% + 36px);max-width:none;margin:0 -18px 6px;aspect-ratio:16/9;object-fit:cover;border-bottom:4px solid var(--k)}
+.mimg.blur,.mban.blur{filter:blur(12px) saturate(.5)}
+.mban{display:block;width:100%;aspect-ratio:21/8;object-fit:cover;border-radius:18px;border-bottom:5px solid var(--k);margin-bottom:6px}
+.head h2{color:var(--k)}
+.mcard .n{font:700 14px Inter,sans-serif;color:var(--k)}
+.mcard ul{margin:0;padding-left:18px;color:var(--mute);font-size:14px}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--k)}
+.head{display:grid;gap:10px;margin:22px 0 18px}
+.head .goal{color:var(--mute);max-width:70ch}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dow{font:600 13px Inter,sans-serif;color:var(--mute);padding:0 4px}
+.wk{grid-column:1/-1;font:600 14px Inter,sans-serif;margin-top:12px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.wk button{font:inherit;color:var(--k);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.day{text-align:left;font:13px/1.35 Inter,sans-serif;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px;min-height:92px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
+.day b{font-size:13px;color:var(--k)}
+.day{background:color-mix(in srgb,var(--k) 7%,var(--soft))}
+.day.sat{background:color-mix(in srgb,var(--k) 16%,var(--bg))}
+.day.sun{background:#1d1724}
+.day.done{border-color:color-mix(in srgb,var(--k) 45%,var(--line))}
+.day.today{box-shadow:inset 0 0 0 2px var(--sun)}
+.day.lock{color:var(--mute);background:#1a151f}
+.day:hover{border-color:var(--k)}
+.list{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--k);border-radius:12px;padding:14px 16px;cursor:pointer}
+.row.lock{border-left-color:var(--lock);color:var(--mute)}
+.row.today{box-shadow:0 0 0 2px var(--sun)}
+.row .d{font:700 15px Inter,sans-serif;white-space:nowrap}
+.row .d small{display:block;font-weight:500;color:var(--mute)}
+.row .t{font-weight:600}
+.row .s{font-size:14px;color:var(--mute)}
+.st{font-size:13px;color:var(--mute);white-space:nowrap}
+.detail{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:22px}
+.big{background:var(--k);color:var(--bg);border-radius:18px;padding:26px;display:grid;gap:12px;align-content:start}
+.big .num{font:700 clamp(64px,9vw,104px)/0.9 Fraunces,Georgia,serif;letter-spacing:-.03em}
+.big h2{color:var(--bg)}
+.big p{opacity:.9}
+.big.lock{background:var(--lock);color:var(--ink)}
+.big.lock h2{color:var(--ink)}
+.parts{display:grid;gap:10px;align-content:start}
+.part{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.part span{width:36px;height:36px;border-radius:9px;background:color-mix(in srgb,var(--k) 14%,var(--bg));color:var(--k);display:grid;place-items:center;font:700 15px Inter,sans-serif}
+.part p{font-size:14px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+@media(max-width:1000px){.top{grid-template-columns:1fr}.ctrl{justify-self:start}}
+@media(max-width:760px){.top{grid-template-columns:1fr}.detail{grid-template-columns:1fr}}
+@media(max-width:640px){.cal .dow{display:none}.cal{grid-template-columns:1fr}.day{min-height:0;flex-direction:row;gap:10px;align-items:baseline}.day b{flex:0 0 76px}.row{grid-template-columns:84px minmax(0,1fr)}.row .st{display:none}input[type=range]{width:160px}}
+@media(prefers-reduced-motion:no-preference){.c,.day,.row,.mcard{transition:border-color .15s,opacity .2s}}
+.brandft{display:flex;flex-direction:column;align-items:center;gap:10px;margin:46px auto 10px;text-align:center}.brandft img{width:130px;height:130px;border-radius:50%;box-shadow:0 10px 40px rgba(242,139,139,.35)}.brandft p{margin:0;font:italic 500 16px/1.4 Fraunces,Georgia,serif;color:#f6c9d2}
+.slogan{display:inline-block;margin:0 0 14px;padding:7px 16px;border-radius:999px;background:linear-gradient(90deg,#f28b8b,#f0c27b);color:#2a1620;font:700 15px/1.2 Inter,system-ui,sans-serif;box-shadow:0 6px 22px rgba(242,139,139,.3)}
+.open{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:11px 18px;min-height:44px;border-radius:999px;background:linear-gradient(90deg,#f28b8b,#f0c27b);color:#2a1620;font:700 15px/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 22px rgba(242,139,139,.3)}.open:hover{filter:brightness(1.05)}.open::after{content:"→"}
+.big .open{background:#2a1620;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.soon{margin-top:12px;font-size:14px;opacity:.75}
+</style>
+
+<div class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <div class="logo"><img src="img/logo.webp" alt="Logo de Cinthya’s Hub" width="56" height="56"><span>Cinthya’s <i>Hub</i></span></div>
+      <p class="slogan" style="display:block;width:fit-content">Inglés en 365 días</p>
+      <h1>¡Aprende inglés con una historia!</h1>
+      <p class="tagl">Un año, una historia y un idioma nuevo.</p>
+      <p class="lead">El calendario completo del curso: 12 meses, 52 semanas y una lección cada día. De cero (A1) a conversar con soltura (B1). Toca cualquier cuadro para ver qué se aprende ese día.</p>
+    </div>
+    <div class="ctrl">
+      <div class="seg" role="group" aria-label="Ver como">
+        <button id="mProf" aria-pressed="true">Profesor</button>
+        <button id="mAlum" aria-pressed="false">Alumno</button>
+      </div>
+      <label class="slide" for="hoy">Día actual del alumno <b id="hoyTxt">Día 47</b>
+        <input id="hoy" type="range" min="1" max="365" value="47">
+      </label>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i style="width:84px;background:linear-gradient(90deg,#f28b8b,#f6a96b,#f3cd6b,#b8e07a,#7fd9a0,#6fd6cf,#7cc4f2,#8fa6ff,#b48cf5,#e08cf0,#f58cc4,#ffc9a0)"></i>Un color para cada mes</span>
+    <span>A1: meses 1–4</span><span>A2: meses 5–8</span><span>B1: meses 9–12</span>
+    <span><i style="background:var(--sun)"></i>Hoy</span>
+    <span id="lockLg" hidden><i style="background:var(--lock)"></i>Bloqueado</span>
+  </div>
+  <div class="year"><div class="mnames" id="mnames"></div><div class="grid" id="grid" aria-label="Los 365 días del curso"></div></div>
+</div></div>
+
+<div class="band" style="padding-top:0"><div class="wrap">
+  <div class="tabs">
+    <div class="seg" role="group" aria-label="Vista">
+      <button data-v="anio" aria-pressed="true">Año</button>
+      <button data-v="mes" aria-pressed="false">Mes</button>
+      <button data-v="semana" aria-pressed="false">Semana</button>
+      <button data-v="dia" aria-pressed="false">Día</button>
+    </div>
+    <div class="nav"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Siguiente">→</button></div>
+  </div>
+  <div id="view"></div>
+  <p class="note">Cada semana tiene 5 lecciones, 1 día de práctica y 1 día de repaso con un episodio de la historia. El día 1 es el día en que cada alumno compra el curso, por eso el calendario no usa días de la semana. Las clases en vivo de los sábados van aparte, por grupos.</p>
+  <div class="brandft"><img src="img/logo.webp" alt="Logo de Cinthya’s Hub" width="130" height="130"><p>Ideas para conectar y aprender mejor</p></div>
+  <p class="note">© Cinthya’s Hub</p>
+</div></div>
+
+<script>
+{
+const MC=['#f28b8b','#f6a96b','#f3cd6b','#b8e07a','#7fd9a0','#6fd6cf','#7cc4f2','#8fa6ff','#b48cf5','#e08cf0','#f58cc4','#ffc9a0'];
+const CAP=['Despertar','La vida de una extraña','La foto','Los primeros recuerdos','El viaje','Dos versiones','Lo que nunca has hecho','La noche del accidente','Cara a cara','La oficina','Lo que dijo esa noche','Toda la verdad'];
+const DOW=['Lección 1','Lección 2','Lección 3','Lección 4','Lección 5','Práctica','Repaso'];
+const M=[
+['Primeros pasos','A1',4,'Presentarte, hablar de tu familia, contar, decir la hora y las fechas.'],
+['Mi día a día','A1',4,'Describir tu rutina, tus gustos, tu casa y tu ciudad en presente.'],
+['Personas y lugares','A1',5,'Describir a personas, decir qué sabes hacer, qué pasa ahora y comprar.'],
+['Mi historia','A1',4,'Contar lo que hiciste en el pasado. Cierre del nivel A1.'],
+['Planes y futuro','A2',4,'Hablar de planes, invitar, organizar un viaje y moverte en él.'],
+['Comparar y elegir','A2',5,'Comparar opciones, pedir en un restaurante y explicar cómo te sientes.'],
+['Experiencias','A2',4,'Hablar de lo que has vivido, de tu trabajo y de tecnología.'],
+['Contar y conectar','A2',4,'Contar historias completas, explicar normas y unir frases. Cierre de A2.'],
+['Conversar con fluidez','B1',5,'Mantener una conversación, opinar, debatir e imaginar situaciones.'],
+['Inglés para el trabajo','B1',4,'Superar una entrevista, escribir correos, participar en reuniones y presentar.'],
+['Inglés real','B1',4,'Entender noticias, series y a nativos, y usar expresiones naturales.'],
+['Graduación','B1',5,'Contar tu historia con fluidez y presentar tu proyecto final. Certificado B1.']];
+const W=[
+['Saludos y presentaciones',['El alfabeto y deletrear tu nombre','Saludos y despedidas','Verbo to be: I am, you are','Países y nacionalidades','Números del 0 al 20 y tu edad'],'Grábate presentándote en 30 segundos'],
+['Mi mundo cercano',['Pronombres personales','To be en negativo y preguntas','La familia','Posesivos: my, your, his, her','Profesiones'],'Describe a tu familia en 5 frases'],
+['Las cosas a mi alrededor',['Artículos a, an y the','Plurales regulares e irregulares','This, that, these, those','Colores y objetos de la casa','Números del 20 al 100 y precios'],'Nombra 20 objetos de tu casa'],
+['El tiempo y las fechas',['Decir la hora','Días de la semana','Meses y estaciones','Fechas y números ordinales','Preguntas con What, When y Where'],'Di tu cumpleaños y el de 3 personas'],
+['Presente simple I',['Presente simple: afirmativo','Verbos de rutina','La -s de tercera persona','Pronunciación de -s y -es','Tu rutina de la mañana'],'Cuenta tu mañana en un audio'],
+['Presente simple II',['Negativo con don’t y doesn’t','Preguntas con Do y Does','Respuestas cortas','Adverbios de frecuencia','Tiempo libre y hobbies'],'Entrevista a alguien sobre sus hobbies'],
+['Gustos y comida',['Like, love y hate + -ing','Comida y bebida','Contables e incontables','Some y any','Pedir en una cafetería'],'Pide tu café ideal en inglés'],
+['Mi casa y mi ciudad',['There is y there are','Las partes de la casa','Preposiciones de lugar','Lugares de la ciudad','Pedir y dar direcciones'],'Explica el camino de tu casa a la tienda'],
+['Describir personas',['Apariencia física','Personalidad','Have got','La ropa','Describir a alguien famoso'],'Describe a tu persona favorita'],
+['Lo que sé hacer',['Can y can’t','Pedir permiso con can','Deportes y actividades','Pronunciación: can vs can’t','Pedir favores'],'Di 5 cosas que sabes y no sabes hacer'],
+['Lo que pasa ahora',['Presente continuo','Preguntas en presente continuo','Presente simple vs continuo','El clima','Describir una foto'],'Describe una foto de tu galería'],
+['De compras',['Tiendas y productos','How much y How many','Tallas y precios','Diálogo en una tienda','Cheap, expensive y comparar precios'],'Simula una compra con un amigo'],
+['Repaso del trimestre',['Repaso: to be y presente','Repaso de vocabulario','Escucha: una conversación real','Lectura corta','Test de progreso A1'],'Habla 1 minuto sobre tu vida'],
+['El pasado de to be',['Was y were','There was y there were','Expresiones: yesterday, last week','Preguntas con was y were','¿Dónde estabas?'],'Cuenta dónde estabas ayer a cada hora'],
+['Pasado simple regular',['Verbos con -ed','Pronunciación de -ed','Negativo con didn’t','Preguntas con did','Tu fin de semana'],'Cuenta tu último fin de semana'],
+['Verbos irregulares',['Irregulares I: go, have, make','Irregulares II: see, buy, take','Irregulares III: think, tell, give','Contar una anécdota','Conectores: first, then, after that'],'Cuenta una anécdota divertida'],
+['Cierre del nivel A1',['Repaso del pasado','Repaso general A1','Comprensión auditiva','Escribir un correo corto','Test final A1 y certificado'],'Graba tu presentación A1 completa'],
+['Going to',['Going to para planes','Predicciones con evidencia','Preguntas con going to','Planes de vacaciones','Presente continuo para tu agenda'],'Cuenta tus planes para el mes'],
+['Will',['Will para decisiones al momento','Promesas y ofrecimientos','Predicciones con will','Will vs going to','Maybe, probably, definitely'],'Haz 5 predicciones sobre tu futuro'],
+['Invitaciones y planes',['Invitar y aceptar','Rechazar con cortesía','Would like','Quedar con amigos','Mensajes de texto en inglés'],'Invita a alguien por mensaje en inglés'],
+['De viaje',['En el aeropuerto','En el hotel','Transporte','Pedir información','Emergencias de viaje'],'Simula tu check-in en un hotel'],
+['Comparativos',['Comparativos: -er y more','Irregulares: better, worse','As … as','Comparar ciudades','Comparar productos'],'Compara tu ciudad con otra'],
+['Superlativos',['Superlativos: -est y most','Irregulares: the best, the worst','Lo mejor de mi vida','Récords y curiosidades','Hacer recomendaciones'],'Recomienda tu lugar favorito'],
+['En el restaurante',['Reservar una mesa','Pedir la comida','Quejarse con educación','Pagar y dejar propina','Vocabulario de cocina'],'Pide una cena completa en inglés'],
+['La salud',['Partes del cuerpo','En el médico','Should y shouldn’t','En la farmacia','Hábitos saludables'],'Da 5 consejos de salud'],
+['Repaso de mitad de año',['Repaso: el futuro','Repaso: comparar','Escucha: un diálogo de viaje','Lectura: un blog de viajes','Test de mitad de año'],'Habla 2 minutos sobre tu viaje soñado'],
+['Presente perfecto I',['Have y has + participio','Ever y never','Participios irregulares','Preguntas: Have you ever…?','Tus experiencias'],'Haz 5 preguntas Have you ever…?'],
+['Presente perfecto II',['Already, yet y just','For y since','How long…?','Presente perfecto vs pasado simple','Cambios en tu vida'],'Cuenta cómo ha cambiado tu vida'],
+['Hablar de trabajo',['Describir tu trabajo','Responsabilidades','El lugar de trabajo','Correos formales básicos','Llamadas telefónicas'],'Explica tu trabajo en 1 minuto'],
+['Medios y tecnología',['Vocabulario digital','Redes sociales','Dar una opinión simple','Dar instrucciones (imperativo)','Resolver un problema técnico'],'Explica cómo usar tu app favorita'],
+['Pasado continuo',['Was y were + -ing','When y while','Historias interrumpidas','Describir una escena','Contar un accidente'],'Cuenta un susto que viviste'],
+['Obligaciones y normas',['Have to y don’t have to','Must y mustn’t','Normas y reglas','Could para pedir permiso','Las normas de tu trabajo'],'Explica las reglas de tu casa'],
+['Unir ideas',['Because, so y but','Although','Who, which y that','Frases más largas','Escribir un párrafo'],'Escribe un párrafo sobre tu ciudad'],
+['Cierre del nivel A2',['Repaso de tiempos verbales','Escucha: un podcast lento','Lectura: un artículo corto','Escribir una historia personal','Test final A2 y certificado'],'Graba tu historia de 2 minutos'],
+['Mantener la conversación',['Preguntas indirectas','Question tags','Mantener una conversación','Small talk','Mostrar interés: Really? No way!'],'Haz small talk con un compañero'],
+['Dar tu opinión',['Dar una opinión','Estar de acuerdo y en desacuerdo','Matizar: I see your point, but…','Un debate corto','Persuadir'],'Defiende una opinión 1 minuto'],
+['Condicionales I',['Zero conditional','First conditional','Unless y as soon as','Planes con condiciones','Supersticiones'],'Di 5 frases con if'],
+['Condicionales II',['Second conditional','Would y could','Situaciones imaginarias','Consejos: If I were you…','¿Qué harías si…?'],'¿Qué harías con un millón de dólares?'],
+['Phrasal verbs I',['Qué es un phrasal verb','En casa: turn on, pick up','En el trabajo','En las relaciones','Usarlos al conversar'],'Usa 10 phrasal verbs en un audio'],
+['Entrevistas de trabajo',['Tell me about yourself','Fortalezas y debilidades','Hablar de tu experiencia','Preguntas difíciles','Preguntar al entrevistador'],'Simula una entrevista completa'],
+['Correos y mensajes',['Estructura de un correo','Formal vs informal','Pedir y confirmar','Disculparse y dar seguimiento','Mensajes en Slack y Teams'],'Escribe un correo de trabajo real'],
+['Reuniones',['Abrir y participar','Interrumpir con cortesía','Proponer ideas','Resumir acuerdos','Videollamadas'],'Dirige una reunión de 5 minutos'],
+['Presentaciones',['Estructura de una presentación','Frases de transición','Describir gráficos','Responder preguntas','Una mini presentación'],'Presenta un tema en 3 minutos'],
+['Voz pasiva',['Pasiva en presente','Pasiva en pasado','Cuándo usar la pasiva','Leer noticias','Procesos: cómo se hace algo'],'Explica cómo se hace tu comida favorita'],
+['Estilo indirecto',['Said y told','Cambios de tiempo verbal','Preguntas en estilo indirecto','Contar lo que dijo alguien','Noticias y chismes'],'Cuenta una conversación que tuviste'],
+['Entender a nativos',['Contracciones: gonna, wanna','Linking: palabras que se unen','Acentos de EE. UU. y Reino Unido','Series y películas','Podcasts'],'Resume una escena de una serie'],
+['Expresiones naturales',['Phrasal verbs II','Idioms comunes','Slang básico','Collocations: make vs do','Falsos amigos'],'Usa 5 idioms en una conversación'],
+['Contar tu vida',['Past perfect','Used to','Would para hábitos del pasado','Tu historia de vida','Una narración completa'],'Cuenta cómo era tu infancia'],
+['Imaginar el pasado',['Third conditional','I wish','Hablar de arrepentimientos','Should have','Reflexión del año'],'Graba qué cambiarías de tu año'],
+['Fluidez',['Hablar 2 minutos sin parar','Muletillas naturales: well, you know','Corregirte a ti mismo','Pronunciación final','Shadowing'],'Habla 3 minutos sin parar'],
+['Proyecto final',['Elegir tu tema','Escribir el guion','Vocabulario de tu tema','Ensayo grabado','Feedback y mejoras'],'Ensaya tu proyecto completo'],
+['Graduación',['Repaso de todos los tiempos','Repaso del vocabulario clave','Test final B1: escrito','Test final B1: oral','Entrega del proyecto final'],'Presenta tu proyecto final']];
+const PARTS=[['1','Frase del día','Una frase útil con audio para repetir.'],['2','Mini lección','Explicación de 3 a 5 minutos en video o texto.'],['3','Ejercicio','Práctica rápida con corrección automática.'],['4','Escucha','Un audio corto para entrenar el oído.'],['5','Reto del día','Una tarea breve para usarlo en tu vida real.']];
+const D=[];let wi=0;
+M.forEach((m,mi)=>{for(let k=0;k<m[2];k++,wi++){const w=W[wi];for(let d=0;d<7;d++){const n=wi*7+d+1;let t,s,kind='lec';
+if(d<5){t=w[1][d];s='Lección '+(d+1)+' de 5'}else if(d==5){t='Práctica: '+w[0];s='Speaking y escritura con lo de la semana';kind='sat'}else{t='Repaso, reto y episodio';s=w[2];kind='sun'}
+D.push({n,m:mi,w:wi,d,t,s,kind})}}});
+D.push({n:365,m:11,w:51,d:0,t:'¡Graduación! Certificado B1',s:'Celebración y entrega de certificados',kind:'grad'});
+const lvC=i=>MC[i];
+const mcol=i=>MC[i];
+const img=i=>`img/cap${String(i+1).padStart(2,'0')}.webp`;
+const mlock=i=>S.mode=='alum'&&D.find(x=>x.m==i).n>S.hoy;
+let S={v:'anio',m:0,w:0,n:47,hoy:47,mode:'prof'};
+try{const s=JSON.parse(localStorage.getItem('i365')||'{}');if(s.hoy)S.hoy=s.hoy;if(s.mode)S.mode=s.mode}catch(e){}
+{const x=D[S.hoy-1];S.n=x.n;S.w=x.w;S.m=x.m}
+const st=n=>S.mode=='alum'&&n>S.hoy?'lock':n<S.hoy?'done':n==S.hoy?'today':'';
+const $=id=>document.getElementById(id);
+const grid=$('grid');
+grid.innerHTML=D.map(x=>`<button class="c" data-n="${x.n}" style="--k:${mcol(x.m)}" aria-label="Día ${x.n}"></button>`).join('');
+const cols=[];D.forEach(x=>{const c=Math.floor((x.n-1)/7);if(cols[c]===undefined)cols[c]=x.m});
+$('mnames').innerHTML=cols.map((m,c)=>`<span>${c==0||cols[c-1]!=m?'M'+(m+1):''}</span>`).join('');
+const label=x=>x.kind=='grad'?'Día 365':DOW[x.d]+' · Día '+x.n;
+const tline=x=>st(x.n)=='lock'?'Se desbloquea el día '+x.n:x.t;
+const stTxt=x=>({lock:'🔒 Bloqueado',done:'✓ Completado',today:'Hoy','':'Pendiente'})[st(x.n)];
+const APP='https://wa.me/59178884586?text=Hola%20Cinthya%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20%C2%A1Aprende%20ingl%C3%A9s%20con%20una%20historia!',READY=91;
+const openBtn=n=>n<=READY?`<a class="open" href="${APP}" target="_blank" rel="noopener">Quiero tomar el curso</a>`:`<p class="soon">La lección de este día está en preparación.</p>`;
+function paint(){
+  grid.querySelectorAll('.c').forEach(b=>{b.className='c '+st(+b.dataset.n)});
+  $('hoyTxt').textContent='Día '+S.hoy;$('hoy').value=S.hoy;
+  $('mProf').setAttribute('aria-pressed',S.mode=='prof');$('mAlum').setAttribute('aria-pressed',S.mode=='alum');
+  $('lockLg').hidden=S.mode!='alum';
+  document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v==S.v));
+  const v=$('view');
+  if(S.v=='anio'){v.innerHTML='<div class="months">'+M.map((m,i)=>{const ws=W.filter((_,j)=>D.find(x=>x.w==j).m==i);const ds=D.filter(x=>x.m==i);const done=ds.filter(x=>x.n<S.hoy).length;
+    return `<button class="mcard" data-m="${i}" style="--k:${lvC(i)}"><img class="mimg ${mlock(i)?'blur':''}" src="${img(i)}" alt="" loading="lazy"><span class="n">Mes ${i+1} · ${m[1]} · ${ds.length} días</span><h3>${m[0]}</h3><span class="cap">Capítulo ${i+1}: ${CAP[i]}</span><ul>${ws.map(w=>'<li>'+w[0]+'</li>').join('')}</ul><div class="bar"><i style="width:${done/ds.length*100}%"></i></div></button>`}).join('')+'</div>';
+    $('prev').disabled=$('next').disabled=true}
+  else if(S.v=='mes'){const m=M[S.m];const ws=[...new Set(D.filter(x=>x.m==S.m).map(x=>x.w))];
+    v.innerHTML=`<div class="head" style="--k:${lvC(S.m)}"><img class="mban ${mlock(S.m)?'blur':''}" src="${img(S.m)}" alt="Escena del capítulo ${S.m+1}"><span><span class="pill">Mes ${S.m+1} · Nivel ${m[1]}</span></span><h2>${m[0]}</h2><span class="cap">Capítulo ${S.m+1} de la historia: ${CAP[S.m]}</span><p class="goal">Al terminar el mes podrás: ${m[3]}</p></div><div class="cal" style="--k:${lvC(S.m)}">${DOW.map(d=>'<div class="dow">'+d+'</div>').join('')}${ws.map(w=>`<div class="wk">Semana ${w+1}: ${W[w][0]} <button data-w="${w}">ver semana</button></div>`+D.filter(x=>x.w==w).map(x=>`<button class="day ${x.kind} ${st(x.n)}" data-n="${x.n}"><b>Día ${x.n}</b><span>${tline(x)}</span></button>`).join('')).join('')}</div>`;
+    $('prev').disabled=S.m==0;$('next').disabled=S.m==11}
+  else if(S.v=='semana'){const w=W[S.w],ds=D.filter(x=>x.w==S.w),mi=ds[0].m;
+    v.innerHTML=`<div class="head" style="--k:${lvC(mi)}"><span><span class="pill">Semana ${S.w+1} de 52 · Mes ${mi+1}: ${M[mi][0]}</span></span><h2>${w[0]}</h2><p class="goal">Reto del domingo: ${w[2]}.</p>${st(ds[0].n)=='lock'?'':ds[0].n<=READY?`<a class="open" href="${APP}#dia-${ds[0].n}">Abrir la semana en la app</a>`:''}</div><div class="list" style="--k:${lvC(mi)}">${ds.map(x=>`<button class="row ${st(x.n)}" data-n="${x.n}"><span class="d">${x.kind=='grad'?'Día 365':DOW[x.d]}<small>Día ${x.n}</small></span><span><span class="t">${tline(x)}</span><br><span class="s">${st(x.n)=='lock'?'Termina los días anteriores para abrirlo':x.s}</span></span><span class="st">${stTxt(x)}</span></button>`).join('')}</div>`;
+    $('prev').disabled=S.w==0;$('next').disabled=S.w==51}
+  else{const x=D[S.n-1],lk=st(x.n)=='lock',w=W[x.w];
+    v.innerHTML=`<div class="detail" style="--k:${lvC(x.m)}"><div class="big ${lk?'lock':''}"><span class="num">${x.n}</span><span>${label(x)} · Semana ${x.w+1} · Mes ${x.m+1} · ${M[x.m][1]}</span><h2>${lk?'Este día aún está bloqueado':x.t}</h2><p>${lk?'Se abre cuando el alumno complete el día '+(x.n-1)+'.':x.s}</p><p>${stTxt(x)}</p>${lk?'':openBtn(x.n)}</div><div class="parts">${lk?'<h3>Qué falta</h3><p class="goal">Faltan '+(x.n-S.hoy)+' días para llegar aquí.</p>':x.kind=='lec'?'<h3>Así será esta lección</h3>'+PARTS.map(p=>`<div class="part"><span>${p[0]}</span><div><b>${p[1]}</b><p>${p[2]}</p></div></div>`).join(''):x.kind=='sat'?`<h3>Día de práctica</h3><div class="part"><span>1</span><div><b>Speaking</b><p>Graba un audio de 1 minuto usando ${w[1].slice(0,3).join(', ')}.</p></div></div><div class="part"><span>2</span><div><b>Escritura</b><p>Escribe 5 frases sobre ${w[0]} con lo aprendido.</p></div></div><div class="part"><span>3</span><div><b>Autocorrección</b><p>Compara con el modelo y repite lo que fallaste.</p></div></div>`:x.kind=='sun'?`<h3>Repaso y episodio</h3><div class="part"><span>1</span><div><b>Repaso rápido</b><p>${w[1].join(' · ')}</p></div></div><div class="part"><span>2</span><div><b>Reto de la semana</b><p>${w[2]}.</p></div></div><div class="part"><span>3</span><div><b>Episodio ${x.w+1} de la historia</b><p>Una escena nueva de Clara, en audio y texto, como premio por la semana.</p></div></div>`:'<h3>Fin del curso</h3><p class="goal">Entrega del certificado B1 y celebración con todo el grupo.</p>'}</div></div>`;
+    $('prev').disabled=S.n==1;$('next').disabled=S.n==365}
+  try{localStorage.setItem('i365',JSON.stringify({hoy:S.hoy,mode:S.mode}))}catch(e){}
+}
+function go(v,val){S.v=v;if(v=='dia'){S.n=val;S.w=D[val-1].w;S.m=D[val-1].m}if(v=='semana'){S.w=val;S.m=D.find(x=>x.w==val).m}if(v=='mes'){S.m=val}
+  const h=v=='anio'?'':'#'+v+'-'+(v=='dia'?S.n:v=='semana'?S.w+1:S.m+1);if(location.hash!=h)history.replaceState(null,'',h||location.pathname);paint()}
+function route(){const r=/^#(mes|semana|dia)-(\d+)$/.exec(location.hash);if(!r){paint();return}const k=+r[2];
+  if(r[1]=='mes'&&k>=1&&k<=12)go('mes',k-1);else if(r[1]=='semana'&&k>=1&&k<=52)go('semana',k-1);else if(r[1]=='dia'&&k>=1&&k<=365)go('dia',k);else paint()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){const v=b.dataset.v;go(v,v=='dia'?S.n:v=='semana'?S.w:S.m)}
+  else if(b.dataset.n)go('dia',+b.dataset.n);
+  else if(b.dataset.w)go('semana',+b.dataset.w);
+  else if(b.dataset.m)go('mes',+b.dataset.m)});
+$('prev').onclick=()=>{if(S.v=='mes')go('mes',S.m-1);else if(S.v=='semana')go('semana',S.w-1);else if(S.v=='dia')go('dia',S.n-1)};
+$('next').onclick=()=>{if(S.v=='mes')go('mes',S.m+1);else if(S.v=='semana')go('semana',S.w+1);else if(S.v=='dia')go('dia',S.n+1)};
+$('hoy').oninput=e=>{S.hoy=+e.target.value;const x=D[S.hoy-1];S.n=x.n;S.w=x.w;S.m=x.m;if(S.v!='anio'){const h='#'+S.v+'-'+(S.v=='dia'?S.n:S.v=='semana'?S.w+1:S.m+1);history.replaceState(null,'',h)}paint()};
+$('mProf').onclick=()=>{S.mode='prof';paint()};
+$('mAlum').onclick=()=>{S.mode='alum';paint()};
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+
+
+<script data-goatcounter="https://cinthyahub.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
