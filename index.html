@@ -2,28 +2,1603 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cinthya's Hub · Cinthya Roque</title>
-<meta name="description" content="Cinthya Roque · Diseñadora de experiencias de aprendizaje. Recursos educativos, publicaciones, formación docente y portafolio.">
+<meta name="description" content="Cinthya Roque, educadora bilingüe y diseñadora de experiencias de aprendizaje. Recursos educativos, apps, publicaciones, formación docente y portafolio.">
+<link rel="icon" href="logo-circle.png">
+<link rel="apple-touch-icon" href="logo-circle.png">
+<meta name="theme-color" content="#4A1E36">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://cinthyashub.github.io/">
 <meta property="og:title" content="Cinthya's Hub · Cinthya Roque">
-<meta property="og:description" content="Recursos educativos, publicaciones, formación docente y portafolio.">
-<meta http-equiv="refresh" content="0; url=https://claude.ai/artifact/3SrqYDhBokiB4P2NxBWQTv">
-<link rel="canonical" href="https://claude.ai/artifact/3SrqYDhBokiB4P2NxBWQTv">
-<script>
-  var destino = "https://claude.ai/artifact/3SrqYDhBokiB4P2NxBWQTv";
-  location.replace(destino + location.hash);
-</script>
+<meta property="og:description" content="Te ayudo a diseñar clases donde todos aprenden. Recursos educativos, apps, publicaciones y formación docente.">
+<meta property="og:image" content="https://cinthyashub.github.io/logo-hub.png">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Fraunces:opsz,wght,SOFT@9..144,600..800,0..100&family=Great+Vibes&family=Playfair+Display:ital,wght@0,700;0,800;1,700&display=swap">
 <style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#4A1E36;color:#FCEBD9;font-family:Georgia,serif;text-align:center;padding:16px}
-  h1{font-size:2rem;margin:0 0 .5rem}
-  a{color:#D4A24C;font-weight:bold}
+/* Layout: página central de la marca con 5 vistas (Inicio, Diario DWA, DUA en Acción, Talleres, Recursos) bajo una barra fija. */
+:root{
+  --bg:#FCF6F3; --surface:#FFFFFF; --soft:#F9EEF0; --band:#F7E6EA; --line:#EBD9DE;
+  --ink:#4A1E36; --muted:#6E5562; --accent:#9C3D63; --accent-hover:#7A2C4C; --on-accent:#FFFFFF;
+  --gold:#D4A24C; --plum:#4A1E36; --rose:#9C3D63; --on-dark:#FFFFFF; --on-dark-muted:#F0DCE4;
+  --d:#FF914D; --w:#2EA8FF; --a:#B9F26A;
+  --shadow:0 10px 30px rgba(74,30,54,.10);
+  --f-display:"Playfair Display", Georgia, serif;
+  --f-body:"Figtree", "Segoe UI", system-ui, sans-serif;
+  --f-script:"Great Vibes", cursive;
+  --r:22px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#1C0F17; --surface:#26141F; --soft:#2E1826; --band:#24121C; --line:#45293B;
+  --ink:#F6E8EE; --muted:#CDB4C0; --accent:#E99BBC; --accent-hover:#F4B9D1; --on-accent:#2A0E1D;
+  --plum:#2E1826; --rose:#5A2440; --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#1C0F17; --surface:#26141F; --soft:#2E1826; --band:#24121C; --line:#45293B;
+  --ink:#F6E8EE; --muted:#CDB4C0; --accent:#E99BBC; --accent-hover:#F4B9D1; --on-accent:#2A0E1D;
+  --plum:#2E1826; --rose:#5A2440; --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark }
+*{box-sizing:border-box}
+html{scroll-padding-top:80px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1.1rem;line-height:1.6}
+h1,h2,h3{font-family:var(--f-display);font-weight:800;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.4rem,6vw,4.2rem)} h2{font-size:clamp(1.8rem,4vw,2.6rem)} h3{font-size:1.3rem}
+h1 em,h2 em{font-style:italic;font-weight:700;color:var(--accent)}
+.dark h1 em,.dark h2 em{color:var(--gold)}
+p{margin:0}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(2.6rem,6vw,4.5rem)}
+.band.alt{background:var(--band)}
+.dark{background:var(--plum);color:var(--on-dark)}
+.dark.rose{background:var(--rose)}
+.dark p,.dark li{color:var(--on-dark-muted)}
+.stack{display:flex;flex-direction:column;gap:1rem}
+.prose{max-width:62ch}
+.eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.dark .eyebrow{color:var(--gold)}
+.lead{font-size:clamp(1.12rem,2vw,1.3rem);color:var(--muted)}
+.dark .lead{color:var(--on-dark-muted)}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.8rem,5vw,3.5rem);align-items:center}
+@media (max-width:820px){.split{grid-template-columns:1fr}}
+.head{margin-bottom:2rem}
+[hidden]{display:none!important}
+
+/* barra */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink);flex:none}
+.brand img{width:auto;height:56px;display:block;border-radius:50%;box-shadow:0 2px 8px rgba(74,30,54,.15)}
+.brand b{font-family:var(--f-display);font-size:1.15rem}
+.hub{font-family:var(--f-script);font-weight:400;font-size:1.35em;color:var(--accent)}
+.dark .hub{color:var(--gold)}
+.nav{display:flex;gap:.2rem;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{white-space:nowrap;text-decoration:none;color:var(--ink);font-weight:700;font-size:.95rem;padding:.55rem .85rem;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover{background:var(--soft)}
+.nav a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+@media (max-width:760px){
+  .top .wrap{flex-wrap:wrap;gap:.2rem;padding-block:.4rem}
+  .top{position:static}
+  .nav .nm{display:none}
+  .nav a[data-nav="inicio"]{display:none}
+  .nav{margin-left:0;width:100%;padding-bottom:.3rem;flex-wrap:wrap;overflow:visible;gap:.1rem}
+  .nav a{padding:.4rem .5rem;font-size:.85rem;min-height:40px}
+}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:52px;padding:0 1.5rem;border-radius:999px;background:var(--accent);color:var(--on-accent);text-decoration:none;border:0;font:inherit;font-weight:800;cursor:pointer}
+.btn:hover{background:var(--accent-hover);color:var(--on-accent)}
+.dark .btn{background:#FFFFFF;color:#4A1E36}
+.dark .btn:hover{background:#F7E6EA;color:#4A1E36}
+.dark .card .btn{background:var(--accent);color:var(--on-accent)}
+.dark .card .btn:hover{background:var(--accent-hover);color:var(--on-accent)}
+.btn.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+.dark .btn.ghost{background:transparent;color:#FFFFFF;border:2px solid #F0DCE4}
+.btn-row{display:flex;flex-wrap:wrap;gap:.7rem}
+.small-btn{min-height:44px;padding:0 1rem;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 1rem;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:.95rem;color:var(--ink)}
+.tag{display:inline-flex;align-self:flex-start;align-items:center;min-height:34px;padding:0 .9rem;border-radius:999px;background:var(--gold);color:#4A1E36;font-weight:800;font-size:.9rem}
+
+/* inicio */
+.covers{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:1/1}
+.covers img{position:absolute;width:56%;height:auto;border-radius:10px;border:4px solid #fff;box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.covers .c1{left:2%;top:4%;transform:rotate(-7deg)}
+.covers .c2{right:2%;bottom:2%;transform:rotate(5deg)}
+.offer{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.offer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.offer{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.7rem;color:var(--ink)}
+.card p{color:var(--muted)}
+.card .btn{margin-top:auto;align-self:flex-start}
+a.card{text-decoration:none;transition:transform .15s}
+a.card:hover{transform:translateY(-4px)}
+.card .thumb{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--soft)}
+.card .go{margin-top:auto;font-weight:800;color:var(--accent)}
+.me{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(1.8rem,5vw,4rem);align-items:center}
+@media (max-width:820px){.me{grid-template-columns:1fr}}
+h1.soft{font-family:"Fraunces",var(--f-display);font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;letter-spacing:-.01em;color:#FCEBD9;line-height:1.05}
+h1.soft em{font-style:normal;color:var(--gold)}
+.role{display:flex;flex-direction:column;gap:.45rem;padding-bottom:1rem;border-bottom:1px solid rgba(255,255,255,.18)}
+.role-es span{white-space:nowrap}
+@media (max-width:560px){.role-es span{white-space:normal}.role-es{font-size:1.15rem}}
+.dark .role-es{color:var(--gold)}
+.role-es{font-family:"Fraunces",var(--f-display);font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 72;color:var(--gold);font-size:clamp(1.25rem,2.3vw,1.6rem);line-height:1.3;text-wrap:balance}
+.role-es i{font-style:normal;font-weight:400;opacity:.55;margin:0 .1em}
+.dark .role-en{color:var(--on-dark-muted);font-size:clamp(.98rem,1.6vw,1.1rem);line-height:1.45}
+.soft-ey{font-family:"Fraunces",var(--f-display);font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 72;text-transform:none;letter-spacing:0;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.25}
+.badge{position:relative;margin:0;justify-self:center;width:min(100%,440px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;border:6px solid var(--gold);box-shadow:0 26px 60px rgba(0,0,0,.45);background:#3a3a3a}
+.badge img{display:block;width:100%;height:100%;object-fit:cover}
+.badge::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(30,10,22,.55),rgba(30,10,22,0) 55%)}
+.badge-t{position:absolute;z-index:1;left:12%;bottom:13%;display:flex;flex-direction:column;line-height:.86;color:#FCEBD9;font-family:"Fraunces",var(--f-display);font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.badge-t .b1{font-size:clamp(2.1rem,7vw,3.4rem);letter-spacing:-.02em}
+.badge-t .b2{font-size:clamp(2.6rem,8.6vw,4.2rem);letter-spacing:-.02em;display:flex;align-items:flex-start;gap:.1em}
+.badge-t svg{width:.45em;height:.45em;fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;margin-top:-.05em}
+.badge-t .b3{font-family:var(--f-script);font-weight:400;font-size:clamp(1.4rem,4.4vw,2rem);color:#F4C9D8;margin:.15em 0 0 .6em;line-height:1}
+@media (min-width:821px){.me{align-items:start}.me .me-side{margin-top:.4rem}}
+.me-side{display:flex;flex-direction:column;align-items:center;gap:1.4rem;min-width:0}
+.me-side .badge{width:min(100%,420px)}
+.me-side .role{text-align:center;border-bottom:0;padding-bottom:0;max-width:440px}
+.me-side .role-es{font-size:clamp(1.1rem,1.8vw,1.3rem)}
+.me-side .role-en{font-size:.95rem}
+@media (max-width:820px){.me-side{order:-1}.me-side .badge{width:min(86%,360px)}}
+@media (max-width:820px){.badge{width:min(86%,360px);order:-1}}
+.portrait{margin:0;justify-self:center;width:min(100%,420px);border-radius:999px 999px 28px 28px;overflow:hidden;border:5px solid var(--gold);box-shadow:0 26px 60px rgba(0,0,0,.45);background:#3a3a3a}
+.portrait img{display:block;width:100%;height:auto}
+@media (max-width:820px){.portrait{width:min(78%,340px);order:-1}}
+.path{list-style:none;margin:0;padding:0;display:grid;gap:.55rem;border-left:3px solid var(--gold);padding-left:1rem}
+.path li{display:flex;flex-direction:column;line-height:1.35}
+.path b{color:#FFFFFF;font-weight:700}
+.path span{color:var(--on-dark-muted);font-size:.95rem}
+.card .num{width:42px;height:42px;border-radius:50%;background:var(--gold);color:#4A1E36;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:1.2rem}
+.about{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(1.5rem,4vw,3rem);align-items:start}
+@media (max-width:700px){.about{grid-template-columns:1fr}}
+.about img{width:200px;height:200px;border-radius:50%;object-fit:cover;border:5px solid var(--gold);filter:grayscale(1)}
+.quote{font-family:var(--f-display);font-style:italic;font-weight:700;font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.3}
+.facts{display:flex;flex-wrap:wrap;gap:.6rem}
+
+.works{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.wk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:.9rem .9rem 1.3rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.55rem}
+.wk-img{display:block;padding:0;border:0;background:var(--soft);border-radius:14px;overflow:hidden;cursor:zoom-in;margin-bottom:.3rem}
+.wk-img img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .25s}
+.wk-img:hover img{transform:scale(1.03)}
+.wk-tag{align-self:flex-start;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--soft);border-radius:999px;padding:.25rem .7rem}
+.wk h3{font-size:1.2rem}
+.wk p{color:var(--muted);font-size:1rem}
+.wk-link{font-weight:800;color:var(--accent);text-decoration:none;margin-top:auto}
+.wk-note{font-size:.85rem;color:var(--muted)}
+.pf-teaser{margin-top:1.4rem;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1.6rem;align-items:center;background:var(--plum);color:var(--on-dark);border-radius:var(--r);padding:1.4rem 1.6rem;text-decoration:none;box-shadow:var(--shadow);transition:transform .15s}
+.pf-teaser:hover{transform:translateY(-3px)}
+.pf-teaser .eyebrow{color:var(--gold)}
+.pf-teaser b{font-family:var(--f-display);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.15;color:#fff}
+.pf-sub{color:var(--on-dark-muted)}
+.pf-teaser .go{font-weight:800;color:var(--gold)}
+.pf-thumbs{position:relative;height:170px}
+.pf-thumbs img{position:absolute;width:62%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:10px;border:3px solid #fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.pf-thumbs img:nth-child(1){left:0;top:0;transform:rotate(-4deg)}
+.pf-thumbs img:nth-child(2){left:19%;top:22px;z-index:1}
+.pf-thumbs img:nth-child(3){left:38%;top:44px;transform:rotate(4deg);z-index:2}
+@media (max-width:760px){.pf-teaser{grid-template-columns:1fr}.pf-thumbs{height:150px}}
+.art-en{font-style:italic;color:var(--muted)}
+.art-meta{font-weight:700;color:var(--accent);font-size:.98rem}
+.art-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:1.2rem;align-items:start}
+@media (max-width:860px){.art-grid{grid-template-columns:1fr}}
+.art-card{gap:1rem}
+.art-card p{color:var(--ink)!important}
+.art-axes{display:flex;flex-direction:column;gap:.8rem}
+.art-axes div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1rem 1.1rem;display:grid;grid-template-columns:42px 1fr;column-gap:.8rem;row-gap:.15rem;align-items:start;box-shadow:var(--shadow)}
+.art-axes .num{grid-row:span 2;width:42px;height:42px;border-radius:50%;background:var(--gold);color:#4A1E36;display:grid;place-items:center;font-family:var(--f-display);font-weight:800}
+.art-axes b{font-family:var(--f-display);font-size:1.1rem}
+.art-axes div span:last-child{color:var(--muted);font-size:.98rem}
+.art-axes .btn{align-self:flex-start;margin-top:.3rem}
+.back-link{color:var(--on-dark-muted);font-weight:700;text-decoration:none;align-self:flex-start}
+.back-link:hover{color:#fff}
+.cs-hero{display:block;width:100%;height:auto;border-radius:16px;border:4px solid rgba(255,255,255,.2);box-shadow:0 26px 60px rgba(0,0,0,.45)}
+.rooms{display:grid;gap:.9rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.rooms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:480px){.rooms{grid-template-columns:1fr}}
+.room{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1rem;display:flex;flex-direction:column;gap:.3rem;box-shadow:var(--shadow)}
+.room .rn{width:34px;height:34px;border-radius:50%;background:var(--plum);color:#fff;display:grid;place-items:center;font-weight:800;font-family:var(--f-display);margin-bottom:.2rem}
+.room b{font-family:var(--f-display);font-size:1.05rem;line-height:1.2}
+.room span:last-child{color:var(--muted);font-size:.95rem}
+.cs-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem;margin-top:1.4rem;align-items:start}
+@media (max-width:820px){.cs-two{grid-template-columns:1fr}}
+.cs-list{margin:0;padding-left:1.1rem;display:grid;gap:.4rem}
+.cs-h3{font-size:1.35rem}
+.muted{color:var(--muted)}
+.cs-shot{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);box-shadow:var(--shadow);margin-top:1.4rem}
+.cs-two .cs-shot{margin-top:0}
+.band > .wrap > .cs-shot{max-width:820px;margin-left:auto;margin-right:auto}
+.cs-steps{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;grid-template-columns:repeat(7,minmax(0,1fr))}
+@media (max-width:1000px){.cs-steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:560px){.cs-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cs-steps li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:.9rem;display:flex;flex-direction:column;gap:.3rem;box-shadow:var(--shadow)}
+.cs-steps .sn{width:30px;height:30px;border-radius:50%;background:var(--gold);color:#4A1E36;display:grid;place-items:center;font-weight:800}
+.cs-steps b{font-family:var(--f-display);font-size:1.1rem}
+.cs-steps li span:last-child{color:var(--muted);font-size:.92rem}
+.tbl-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow);background:var(--surface)}
+.rubric{width:100%;min-width:760px;border-collapse:collapse;font-size:.95rem}
+.rubric th,.rubric td{padding:.85rem .9rem;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.rubric thead th{background:var(--plum);color:#fff;font-weight:700;white-space:nowrap}
+.rubric tbody th{width:18%}
+.rubric tbody th b{display:block;font-family:var(--f-display)}
+.rubric tbody th span{color:var(--muted);font-weight:500;font-size:.88rem}
+.rubric tbody tr:last-child th,.rubric tbody tr:last-child td{border-bottom:0}
+.lv{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-style:normal;font-size:.75rem;font-weight:800;margin-right:.45rem;color:#fff}
+.lv.b{background:#C0573E}.lv.d{background:#C9952E}.lv.a{background:#3E8E5A}.lv.e{background:#3D6DB3}
+.cs-essay{margin-top:1.6rem;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.4rem;align-items:center}
+@media (max-width:820px){.cs-essay{grid-template-columns:1fr}}
+.cs-essay .cs-shot{margin-top:0}
+.mini-rub{width:100%;border-collapse:collapse;font-size:.92rem}
+.mini-rub th,.mini-rub td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.mini-rub th{color:var(--accent);font-weight:800;width:32%}
+.mini-rub .pts{font-weight:800;text-align:right;white-space:nowrap}
+.mini-rub .pts::before{content:"/ "}
+.mini-rub .tot th,.mini-rub .tot td{border-bottom:0;font-family:var(--f-display);font-size:1.05rem;color:var(--ink)}
+.wk-plain{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:14px;margin-bottom:.3rem}
+.feat-case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.6rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem;box-shadow:var(--shadow);text-decoration:none;color:var(--ink);transition:transform .15s}
+.feat-case:hover{transform:translateY(-3px)}
+.feat-case img{display:block;width:100%;height:auto;border-radius:14px}
+.feat-case b{font-family:var(--f-display);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.15}
+.feat-case .go{font-weight:800;color:var(--accent)}
+@media (max-width:760px){.feat-case{grid-template-columns:1fr}}
+.testi{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:var(--r);padding:clamp(1.4rem,4vw,2.4rem);box-shadow:var(--shadow);max-width:900px}
+.testi-short{margin-top:1.4rem;max-width:none}
+.testi-mark{position:absolute;top:-.15em;right:.35em;font-family:var(--f-display);font-size:7rem;line-height:1;color:var(--gold);opacity:.35}
+.testi blockquote{margin:0;display:flex;flex-direction:column;gap:.9rem}
+.testi-lead{font-family:"Fraunces",var(--f-display);font-weight:700;font-variation-settings:"SOFT" 100;font-size:clamp(1.2rem,2.2vw,1.45rem);line-height:1.4;color:var(--ink)}
+.testi-sub{font-weight:700;color:var(--accent)}
+.testi ul{margin:0;padding-left:1.2rem;display:grid;gap:.55rem}
+.testi li b{color:var(--ink)}
+.testi-end{font-style:italic;color:var(--ink)}
+.testi figcaption{margin-top:1.2rem;font-weight:800;color:var(--accent);font-size:.98rem}
+.testi figcaption a{font-weight:700}
+.lines{display:grid;gap:1.2rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.lines{grid-template-columns:1fr}}
+.line{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.2rem 1.2rem 1.5rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.6rem;text-decoration:none;color:var(--ink);transition:transform .15s}
+.line:hover{transform:translateY(-4px)}
+.line img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;background:var(--soft);margin-bottom:.4rem}
+.line h3{font-size:1.5rem}
+.line p{color:var(--muted)}
+.line ul{margin:0;padding-left:1.1rem;color:var(--ink);font-size:.98rem;display:grid;gap:.2rem}
+.line .go{margin-top:auto;padding-top:.4rem;font-weight:800;color:var(--accent)}
+.ltag{display:inline-flex;align-self:flex-start;align-items:center;min-height:30px;padding:0 .85rem;border-radius:999px;font-weight:800;font-size:.85rem}
+.ltag.l1{background:#DDF3E6;color:#1E7A4C}.ltag.l2{background:#DCEBFA;color:#22629E}.ltag.l3{background:#ECE3F8;color:#6A43A6}
+.chip.jump{text-decoration:none;cursor:pointer}
+.chip.jump:hover{border-color:var(--accent);color:var(--accent)}
+.soon.book{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+@media (max-width:760px){.soon.book{grid-template-columns:1fr}}
+.bk-img{justify-self:center;display:block;width:min(100%,380px);height:auto;border-radius:18px;box-shadow:0 18px 36px rgba(74,30,54,.22)}
+.bk-sub{font-family:"Fraunces",var(--f-display);font-style:italic;font-weight:600;font-size:1.15rem;color:var(--ink)!important;line-height:1.35}
+.bk{justify-self:center;perspective:900px}
+.bk-cover{width:200px;aspect-ratio:2/3;border-radius:4px 14px 14px 4px;background:linear-gradient(160deg,#F9E1E8,#F2C4D3 60%,#E7A9BF);box-shadow:inset 10px 0 0 rgba(122,44,76,.18),0 18px 34px rgba(74,30,54,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.9rem;padding:1.2rem;text-align:center;transform:rotateY(-12deg)}
+.bk-flor{width:80px;height:40px;fill:none;stroke:#D4A24C;stroke-width:2.5;stroke-linecap:round}
+.bk-flor circle{fill:#D4A24C;stroke:none}
+.bk-t{font-family:"Fraunces",var(--f-display);font-weight:700;font-variation-settings:"SOFT" 100;font-size:1.35rem;line-height:1.1;color:#4A1E36}
+.bk-a{font-family:var(--f-script);font-size:1.4rem;color:#9C3D63;line-height:1}
+.soon{margin-top:1.4rem;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(1.4rem,4vw,3rem);align-items:center;padding:clamp(1.5rem,4vw,2.4rem);border-radius:var(--r);background:var(--soft);border:2px dashed var(--accent)}
+@media (max-width:760px){.soon{grid-template-columns:1fr}}
+.soon p{color:var(--muted)}
+.soon-img{grid-column:1/-1;display:block;width:100%;height:auto;border-radius:16px;border:3px solid #0B0B0F;box-shadow:var(--shadow)}
+.soon .btn{align-self:flex-start}
+.soon-t{font-size:clamp(1.6rem,3.4vw,2.2rem)}
+.soon-n{font-size:.95rem;font-weight:700;color:var(--accent)!important}
+.soon-f{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.soon-f li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:.8rem 1rem;display:flex;flex-direction:column;gap:.1rem}
+.soon-f b{font-family:var(--f-display);font-size:1.1rem}
+.soon-f span{color:var(--muted);font-size:.98rem}
+
+/* diario */
+.vid{border-radius:var(--r);overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.45);border:3px solid rgba(255,255,255,.18);background:#0B1030}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.dwa{display:grid;gap:1rem;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.dwa{grid-template-columns:1fr}}
+.dwa div{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.4rem;border-top:8px solid var(--c)}
+.dwa .L{font-family:var(--f-display);font-weight:800;font-size:2.6rem;line-height:1}
+.dwa b{font-size:1.15rem}
+.dwa span{color:var(--muted)}
+.pages{display:grid;gap:1rem;grid-template-columns:repeat(5,minmax(0,1fr))}
+.pages.p4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pages.p3{grid-template-columns:repeat(3,minmax(0,1fr));max-width:720px}
+.pages.p6{grid-template-columns:repeat(6,minmax(0,1fr))}
+.offer.o4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:1000px){.offer.o4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.offer.o4{grid-template-columns:1fr}}
+.ap-cover{justify-self:center;width:min(100%,360px);height:auto;border-radius:12px;border:4px solid #fff;box-shadow:0 26px 60px rgba(0,0,0,.45);transform:rotate(3deg)}
+.mods{display:grid;gap:1rem;grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.mods{grid-template-columns:1fr}}
+.mods div{background:var(--surface);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:var(--r);padding:1.3rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.45rem}
+.mods .wk{font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.mods b{font-family:var(--f-display);font-size:1.2rem;line-height:1.2}
+.mods span:last-child{color:var(--muted);font-size:.98rem}
+.subhead{margin:3rem 0 1.4rem}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;align-items:start}
+.phones img{display:block;width:100%;height:auto;border-radius:22px;border:4px solid #1D2B4F;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.phones img:nth-child(2){margin-top:2rem}
+@media (max-width:860px){.pages,.pages.p4,.pages.p6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:520px){.pages,.pages.p4,.pages.p3,.pages.p6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pg{border:1px solid var(--line);background:var(--surface);border-radius:14px;padding:.5rem .5rem .7rem;cursor:zoom-in;display:flex;flex-direction:column;gap:.5rem;font:inherit;color:var(--ink);font-weight:700;font-size:.92rem;text-align:center;box-shadow:var(--shadow);transition:transform .15s}
+.pg:hover{transform:translateY(-4px)}
+.pg img{display:block;width:100%;height:auto;border-radius:8px}
+.note{margin-top:1.2rem;font-size:.98rem;color:var(--muted)}
+.shots{display:grid;gap:1rem}
+.shots img{display:block;width:100%;height:auto;border-radius:16px;border:3px solid #0B1E45;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.feat{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.feat li{display:grid;grid-template-columns:26px 1fr;gap:.7rem}
+.feat svg{width:22px;height:22px;stroke:var(--gold);fill:none;stroke-width:2.4;margin-top:.25rem}
+.light .feat svg{stroke:var(--accent)}
+
+/* DUA */
+.demo{display:block;width:100%;height:auto;border-radius:18px;box-shadow:0 26px 60px rgba(0,0,0,.4);background:#fff}
+.price{font-family:var(--f-display);font-weight:800;font-size:2.2rem;color:#FFFFFF}
+.price span{font-family:var(--f-body);font-size:1rem;font-weight:600;color:var(--on-dark-muted)}
+.pod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(1.5rem,4vw,3rem);align-items:center}
+@media (max-width:820px){.pod{grid-template-columns:1fr}}
+.pod-photo{display:block;width:100%;height:auto;border-radius:var(--r);filter:grayscale(1)}
+.listen{background:#D4A24C;border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.9rem;color:#4A1E36;box-shadow:var(--shadow)}
+.listen p{color:#4A1E36}
+.listen .t{font-family:var(--f-display);font-weight:800;font-size:clamp(1.3rem,2.6vw,1.6rem);line-height:1.15}
+.listen .s{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.listen audio{width:100%}
+
+/* talleres / recursos */
+.dl{display:grid;gap:1rem;margin:0}
+.dl dt{font-size:.8rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.dl dd{margin:0}
+.art{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:0 26px 60px rgba(0,0,0,.35)}
+.copy-line{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.copy-line code{font-family:var(--f-body);font-weight:700;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:.45rem .8rem;user-select:all;color:var(--ink)}
+
+footer{background:var(--plum);color:var(--on-dark)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.2rem;align-items:center;padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px))}
+footer p{color:var(--on-dark-muted);font-size:.92rem}
+footer .hub{color:var(--gold)}
+footer .btn{background:#FFFFFF;color:#4A1E36}
+.foot-brand{display:flex;align-items:center;gap:1rem}
+.foot-brand img{width:96px;height:96px;border-radius:50%;flex:none}
+
+.viewer{position:fixed;inset:0;z-index:50;background:rgba(28,10,20,.86);display:grid;place-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
+.vbox{background:var(--surface);border-radius:var(--r);padding:1rem;display:flex;flex-direction:column;gap:.7rem;width:min(600px,100%);max-height:100%}
+.vbox.wide{width:min(1000px,100%)}
+.vbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem}
+.vbar span{font-family:var(--f-display);font-weight:700;font-size:1.1rem}
+.vbox img{display:block;width:100%;height:auto;max-height:calc(100vh - 190px);object-fit:contain;border-radius:8px;background:#fff;min-height:0}
 </style>
 </head>
 <body>
-  <div>
-    <h1>Cinthya's Hub</h1>
-    <p>Abriendo la página…</p>
-    <p>Si no se abre sola, <a href="https://claude.ai/artifact/3SrqYDhBokiB4P2NxBWQTv">toca aquí</a>.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" data-nav="inicio"><img src="logo-hub.png" alt="" width="320" height="320"><b>Cinthya's <span class="hub">Hub</span></b></a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#inicio" data-nav="inicio">Inicio</a>
+      <a href="#recursos" data-nav="recursos">Recursos<span class="nm">&nbsp;Educativos</span></a>
+      <a href="#publicaciones" data-nav="publicaciones">Publicaciones</a>
+      <a href="#formacion" data-nav="formacion">Formación</a>
+      <a href="#portafolio" data-nav="portafolio">Portafolio</a>
+    </nav>
   </div>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section data-view="inicio">
+  <div class="band dark">
+    <div class="wrap me">
+      <div class="stack" style="gap:1.3rem">
+        <h1 class="soft">Te ayudo a diseñar <em>clases donde todos aprenden</em></h1>
+        <p class="lead">Soy Cinthya Roque, educadora bilingüe especializada en la enseñanza del inglés para niños, jóvenes y adultos. Diseño materiales, apps y talleres para que cada estudiante, tenga la edad que tenga, encuentre su forma de aprender.</p>
+        <ul class="path">
+          <li><b>Licenciada en Educación</b></li>
+          <li><b>Docente de inglés en un colegio IB</b><span>Programa de la Escuela Primaria (PEP), La Paz, Bolivia</span></li>
+          <li><b>Inglés para jóvenes y adultos</b><span>Futuras au pairs, estudiantes que viajan al extranjero y formación docente</span></li>
+          <li><b>Maestría en Educación</b><span>Universidad La Salle</span></li>
+          <li><b>Diplomados</b><span>Inteligencia Emocional · Neuroeducación · Educación Inclusiva</span></li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn" data-wa="clase">Diseñemos tu clase</a>
+          <a class="btn ghost" href="#ayuda" data-jump>Cómo te ayudo</a>
+        </div>
+      </div>
+      <div class="me-side">
+        <figure class="badge">
+          <img src="cinthya-circulo.jpg" alt="Retrato de Cinthya Roque" width="800" height="800">
+          <figcaption class="badge-t" aria-hidden="true">
+            <span class="b1">Cinthya's</span>
+            <span class="b2">Hub<svg viewBox="0 0 40 40"><path d="M8 30 L4 18 M16 26 L18 10 M24 28 L34 18" /></svg></span>
+            <span class="b3">educación que inspira</span>
+          </figcaption>
+        </figure>
+          <div class="role">
+            <p class="role-es"><span>Diseñadora de Experiencias de Aprendizaje <i>|</i></span> <span>Educadora Bilingüe <i>|</i></span> <span>DUA <i>|</i></span> <span>Tecnología Educativa e IA <i>|</i></span> <span>Innovación en el Aprendizaje</span></p>
+            <p class="role-en" lang="en">Learning Experience Designer | Bilingual Educator | UDL/DUA | Educational Technology &amp; AI | Learning Innovation</p>
+          </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt" id="ayuda">
+    <div class="wrap">
+      <div class="stack prose head">
+        <span class="eyebrow">Cómo te puedo ayudar</span>
+        <h2>A veces a un estudiante no le faltan ganas. <em>Le falta una forma de entrar.</em></h2>
+        <p class="lead">Te ayudo a encontrar esas puertas para tu grupo: imágenes, audio, movimiento, elección.</p>
+      </div>
+      <div class="stackcards">
+        <article class="sc" style="--i:0;--bgc:#4A1E36;--fgc:#FCEBD9"><span class="sc-n sc-word">Asesoría</span><div class="sc-body"><h3>Diseñamos tu clase</h3><p>Revisamos una clase que ya tienes, encontramos las barreras y le agregamos opciones con DUA para que todo tu grupo participe.</p><a class="sc-btn" data-wa="clase">Quiero ayuda →</a></div><img class="sc-img" src="puertas-dua.jpg" alt="" loading="lazy"></article>
+        <article class="sc" style="--i:1;--bgc:#9C3D63;--fgc:#FFFFFF"><span class="sc-n sc-word">A tu medida</span><div class="sc-body"><h3>Materiales y apps a tu medida</h3><p>Creo recursos para tu grupo, o te enseño a crearlos tú con inteligencia artificial, paso a paso y sin saber programar.</p><a class="sc-btn" data-wa="materiales">Consultar →</a></div><img class="sc-img" src="lecturania-inicio.jpg" alt="" loading="lazy"></article>
+        <article class="sc" style="--i:2;--bgc:#D4A24C;--fgc:#3A1628"><span class="sc-n sc-word">Para tu colegio</span><div class="sc-body"><h3>Talleres para tu colegio</h3><p>DUA en el aula, lectura con el diario DWA o IA para diseñar experiencias de aprendizaje.</p><a class="sc-btn" href="#formacion" data-nav="formacion">Ver talleres →</a></div><img class="sc-img" src="podcast-foto.jpg" alt="" loading="lazy" style="filter:grayscale(1)"></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="band carousel-band">
+    <div class="wrap car-head">
+      <div class="stack prose"><span class="eyebrow">Mis recursos y apps</span><h2>Elige uno. <em>O déjate sorprender.</em></h2></div>
+      <div class="car-ctl">
+        <span class="car-count"><b id="carNow">01</b> / <span id="carAll">08</span></span>
+        <span class="car-line"><i id="carFill"></i></span>
+        <button class="car-btn" type="button" id="carPrev" aria-label="Anterior">←</button>
+        <button class="car-btn" type="button" id="carNext" aria-label="Siguiente">→</button>
+      </div>
+    </div>
+    <div class="car-track" id="carTrack">
+      <a class="ccard" style="--cc:#F6D7DF" href="#dua-app" data-nav="recursos" data-go="dua-app"><span class="pill">App</span><h3>DUA en Acción</h3><span class="cimg"><img src="app-poster.jpg" alt="" loading="lazy"></span><p>Rueda interactiva y planificador para armar una clase con opciones para todo tu grupo.</p><span class="cfoot"><span>Recursos</span><b>Ver</b></span></a>
+      <a class="ccard" style="--cc:#D6E5F3" href="#dwa" data-nav="recursos" data-go="dwa"><span class="pill">App de lectura</span><h3>Lecturania</h3><span class="cimg"><img src="canva-lecturania-tablet.png" alt="" loading="lazy"></span><p>El diario DWA en la tablet: cuentos por niveles y palabras que se tocan y se guardan.</p><span class="cfoot"><span>Recursos</span><b>Ver</b></span></a>
+      <a class="ccard" style="--cc:#F2C77E" href="#dwa" data-nav="recursos" data-go="dwa"><span class="pill">Diario · 49 páginas</span><h3>My DWA Reading Journal</h3><span class="cimg"><img src="canva-diario-mesa.jpg" alt="" loading="lazy"></span><p>Para que cada estudiante dibuje, escriba y actúe lo que lee.</p><span class="cfoot"><span>Recursos</span><b>Ver</b></span></a>
+      <a class="ccard" style="--cc:#F5E3A6" href="#sqai" data-nav="recursos" data-go="sqai"><span class="pill">En construcción</span><h3>Story Quest AI</h3><span class="cimg"><img src="storyquest.jpg" alt="" loading="lazy"></span><p>Los niños escriben sus cuentos en inglés. La IA no escribe por ellos: les hace preguntas.</p><span class="cfoot"><span>Recursos</span><b>Ver</b></span></a>
+      <a class="ccard" style="--cc:#C9D8B6" href="#ebook" data-nav="publicaciones" data-go="ebook"><span class="pill">Ebook · 43 páginas</span><h3>DUA en Acción: guía práctica</h3><span class="cimg"><img src="ebook-p1.jpg" alt="" loading="lazy"></span><p>Los tres principios, las nueve pautas y ejemplos para llevar el DUA a tu aula.</p><span class="cfoot"><span>Publicaciones</span><b>Ver</b></span></a>
+      <a class="ccard" style="--cc:#E7D3F0" href="#libro" data-nav="publicaciones" data-go="libro"><span class="pill">Libro</span><h3>Un Diario, Mil Aprendizajes</h3><span class="cimg"><img src="libro-promo2.jpg" alt="" loading="lazy"></span><p>Historias reales del aula que nos enseñaron perseverancia, empatía y superación.</p><span class="cfoot"><span>Publicaciones</span><b>Ver</b></span></a>
+      <a class="ccard" style="--cc:#F3C9B3" href="#au-pair" data-nav="formacion" data-go="au-pair"><span class="pill">12 semanas</span><h3>Au Pair English</h3><span class="cimg"><img src="ap-prog-1.jpg" alt="" loading="lazy"></span><p>Inglés práctico para tu familia anfitriona, el cuidado de los niños y tu entrevista.</p><span class="cfoot"><span>Formación</span><b>Ver</b></span></a>
+      <a class="ccard" style="--cc:#CFE6DF" href="#pf-evaluacion" data-nav="portafolio" data-go="pf-evaluacion"><span class="pill">Para el aula</span><h3>Rex, asistente de voz</h3><span class="cimg"><img src="pf-rex3.jpg" alt="" loading="lazy"></span><p>Temporizador, grupos al azar, pausas activas y puntos de la clase con solo decir "Hey Rex".</p><span class="cfoot"><span>Portafolio</span><b>Ver</b></span></a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <img class="stats-bg" src="canva-aula.jpg" alt="" loading="lazy">
+    <div class="wrap stats-in">
+      <h2 class="stats-h">Cada estudiante aprende <em>a su manera.</em><br>Mi trabajo es abrirle la puerta.</h2>
+      <dl class="stats-row">
+        <div><dt><span class="cnt" data-to="19">19</span></dt><dd>apps y lecciones en mi portafolio</dd></div>
+        <div><dt><span class="cnt" data-to="49">49</span></dt><dd>páginas del diario DWA</dd></div>
+        <div><dt><span class="cnt" data-to="8">8</span></dt><dd>salas del museo de 4to</dd></div>
+        <div><dt><span class="cnt" data-to="12">12</span><small>sem</small></dt><dd>de Au Pair English</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">Explora</span><h2>Tres líneas, <em>un mismo propósito</em></h2></div>
+      <div class="lines">
+        <a class="line" href="#recursos" data-nav="recursos"><img src="lecturania-inicio.jpg" alt="" loading="lazy"><h3>Recursos Educativos</h3><p>Materiales descargables, apps, organizadores, guías y actividades.</p><ul><li>App DUA en Acción</li><li>Diario de lectura DWA y Lecturania</li><li>Recursos gratis</li><li>Story Quest AI</li></ul><span class="go">Ver recursos →</span></a>
+        <a class="line" href="#publicaciones" data-nav="publicaciones"><img src="libro-promo2.jpg" alt="" loading="lazy" style="object-position:50% 40%"><h3>Publicaciones</h3><p><i>Un Diario, Mil Aprendizajes</i>, ebooks, el podcast y futuros libros.</p><ul><li>Un Diario, Mil Aprendizajes</li><li>Artículo: IA y DUA</li><li>Ebook DUA en Acción</li><li>Podcast DUA en Acción</li></ul><span class="go">Ver publicaciones →</span></a>
+        <a class="line" href="#formacion" data-nav="formacion"><img src="podcast-foto.jpg" alt="" loading="lazy" style="filter:grayscale(1)"><h3>Formación</h3><p>Talleres, cursos y clases para docentes, jóvenes y adultos.</p><ul><li>Talleres para docentes y colegios</li><li>Asesoría para diseñar tu clase</li><li>Au Pair English y clases de inglés</li></ul><span class="go">Ver formación →</span></a>
+      </div>
+      <a class="pf-teaser" href="#portafolio" data-nav="portafolio">
+        <span class="pf-thumbs" aria-hidden="true"><img src="pf-why-dream.jpg" alt="" loading="lazy"><img src="pf-moonstone.jpg" alt="" loading="lazy"><img src="pf-showwhat.jpg" alt="" loading="lazy"></span>
+        <span class="stack" style="gap:.4rem"><span class="eyebrow">Portafolio</span><b>Mira cómo diseño mis clases</b><span class="pf-sub">Lecciones interactivas, juegos, apps de escritura con DUA y herramientas de evaluación hechas en mi aula.</span><span class="go">Ver mi trabajo en el aula →</span></span>
+      </a>
+      <figure class="testi testi-short">
+        <span class="testi-mark" aria-hidden="true">“</span>
+        <blockquote><p class="testi-lead">El trabajo realizado por la Miss ejemplifica cómo la creatividad, el interés, la iniciativa y la adaptación de recursos pedagógicos pueden transformar las experiencias de aprendizaje y contribuir a una educación verdadera y accesible para todos.</p></blockquote>
+        <figcaption>Maestra de apoyo · 4to de primaria · <a href="#testimonio" data-nav="portafolio" data-go="testimonio">Leer el testimonio completo</a></figcaption>
+      </figure>
+    </div>
+  </div>
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ============ RECURSOS EDUCATIVOS ============ -->
+<section data-view="recursos" hidden>
+  <div class="band alt line-hero">
+    <div class="wrap stack prose" style="gap:1.1rem">
+      <span class="eyebrow">Cinthya's Hub</span>
+      <h1>Recursos <em>Educativos</em></h1>
+      <p class="lead">Materiales, apps y actividades que diseñé y uso con mis estudiantes, listos para tu aula.</p>
+      <div class="facts"><a class="chip jump" href="#dua-app" data-jump>App DUA en Acción</a><a class="chip jump" href="#dwa" data-jump>Diario de lectura DWA</a><a class="chip jump" href="#gratis" data-jump>Recursos gratis</a><a class="chip jump" href="#sqai" data-jump>Story Quest AI</a></div>
+    </div>
+  </div>
+
+  <div class="band dark" id="dua-app">
+    <div class="wrap split">
+      <video class="demo" src="app-demo.mp4" poster="app-poster.jpg" muted loop playsinline autoplay preload="metadata" width="870" height="720" aria-label="Demostración de la app DUA en Acción: al tocar cada parte de la rueda aparecen las estrategias"></video>
+      <div class="stack" style="gap:1.2rem">
+        <span class="eyebrow">La app</span>
+        <h2>DUA en <em>Acción</em></h2>
+        <p class="lead">Tu compañera para planificar con Diseño Universal para el Aprendizaje. Tocas la parte de la rueda que necesitas, eliges entre estrategias listas y armas una clase con opciones para todo tu grupo.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Rueda interactiva con los tres principios y ejemplos para el aula.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Planificador DUA para armar tu clase paso a paso.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>De regalo: el ebook DUA en Acción.</span></li>
+        </ul>
+        <div class="btn-row"><a class="btn" data-wa="app">Quiero la app</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="dwa">
+    <div class="wrap stack" style="gap:2rem">
+      <div class="split" style="align-items:end">
+        <div class="stack" style="gap:1.1rem">
+          <span class="eyebrow">Diario de lectura</span>
+          <h2>My DWA <em>Reading Journal</em></h2>
+          <img class="art" src="canva-diario-mesa.jpg" alt="El diario My DWA Reading Journal sobre una mesa con lápices de colores y una taza" width="1600" height="900" loading="lazy">
+        </div>
+        <div class="stack" style="gap:1rem">
+          <p class="lead">Un diario para que cada estudiante dibuje, escriba y actúe lo que lee. Aquí tienes una muestra del diario y de Lecturania, la app que nació de él.</p>
+          <div class="btn-row">
+            <a class="btn" data-wa="diario">Quiero el diario completo</a>
+            <a class="btn ghost" href="#muestra" data-jump>Ver la muestra</a>
+          </div>
+        </div>
+      </div>
+      <div class="vid"><video src="video-dwa.mp4" poster="video-poster.jpg" controls playsinline preload="none" width="1280" height="720"></video></div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="stack prose head">
+        <span class="eyebrow">Qué es</span>
+        <h2>Tres caminos para <em>comprender</em> una lectura</h2>
+        <p class="lead">Cada sección invita a responder a la lectura de tres formas distintas, para que nadie quede atado a una sola manera de mostrar lo que entendió.</p>
+      </div>
+      <div class="scrolly" id="dwaScrolly">
+        <div class="scrolly-pin">
+          <div class="ss-text">
+            <div class="ss is-on" style="--c:var(--d)"><span class="ss-k">D · Drawing</span><h3 class="ss-h">Un camino, <em>dibujar.</em></h3><p>Visualizar la historia, los personajes y las ideas.</p></div>
+            <div class="ss" style="--c:var(--w)"><span class="ss-k">W · Writing</span><h3 class="ss-h">Otro camino, <em>escribir.</em></h3><p>Reflexionar, resumir y registrar el vocabulario nuevo.</p></div>
+            <div class="ss" style="--c:var(--a)"><span class="ss-k">A · Acting</span><h3 class="ss-h">Y otro más, <em>actuar.</em></h3><p>Representar y mirar la lectura desde otra perspectiva.</p></div>
+          </div>
+          <div class="stage">
+            <img class="st-img is-on" src="diario-p12.jpg" alt="Página del diario DWA" width="700" height="990" loading="lazy">
+            <img class="st-img" src="diario-p16.jpg" alt="" width="700" height="990" loading="lazy">
+            <img class="st-img" src="diario-p24.jpg" alt="" width="700" height="990" loading="lazy">
+            <span class="st-letter" aria-hidden="true" style="--c:var(--d)">D</span>
+          </div>
+          <div class="ss-prog">
+            <span class="ss-bar"><i></i></span>
+            <button type="button" class="is-on" data-step="0"><b>D</b> Dibujar</button>
+            <button type="button" data-step="1"><b>W</b> Escribir</button>
+            <button type="button" data-step="2"><b>A</b> Actuar</button>
+          </div>
+        </div>
+      </div>
+      <div class="facts" style="margin-top:1.4rem">
+        <span class="chip">49 páginas</span><span class="chip">Ficción y no ficción</span><span class="chip">Sirve para cualquier lectura</span><span class="chip">En inglés y en español</span><span class="chip">Usado en 3ro y 4to de primaria</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="muestra">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">Muestra del diario</span><h2>Hojea <em>algunas páginas</em></h2><p class="lead">Toca una página para verla en grande.</p></div>
+      <div class="pages">
+        <button class="pg" type="button" data-set="diario" data-i="0"><img src="diario-p1.jpg" alt="" loading="lazy" width="700" height="990">Portada</button>
+        <button class="pg" type="button" data-set="diario" data-i="1"><img src="diario-p2.jpg" alt="" loading="lazy" width="700" height="990">Índice</button>
+        <button class="pg" type="button" data-set="diario" data-i="2"><img src="diario-p12.jpg" alt="" loading="lazy" width="700" height="990">Discover · Story map</button>
+        <button class="pg" type="button" data-set="diario" data-i="3"><img src="diario-p16.jpg" alt="" loading="lazy" width="700" height="990">Reflect · Flor</button>
+        <button class="pg" type="button" data-set="diario" data-i="4"><img src="diario-p24.jpg" alt="" loading="lazy" width="700" height="990">Investigate · Fact or opinion</button>
+      </div>
+      <p class="note">Estas son 5 de las 49 páginas. El diario completo incluye las secciones de ficción y no ficción, la autoevaluación, el registro de lecturas y las aventuras de lectura.</p>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap split">
+      <div class="stack" style="gap:1.2rem">
+        <span class="eyebrow">La app</span>
+        <h2>Lecturania, <em>el diario en la tablet</em></h2>
+        <p class="lead">Una versión digital del diario: los estudiantes leen, guardan palabras nuevas y viajan por planetas para mostrar lo que entendieron.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Biblioteca de cuentos por niveles, con leyendas andinas y clásicos.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Palabras que se tocan para ver su significado y guardarlas.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>En inglés o en español.</span></li>
+        </ul>
+        <div class="btn-row"><a class="btn" data-wa="lecturania">Quiero probar Lecturania</a></div>
+      </div>
+      <div class="shots">
+        <img src="lecturania-inicio.jpg" alt="Pantalla de inicio de Lecturania" width="1180" height="820" loading="lazy">
+        <img src="lecturania-biblioteca.jpg" alt="Biblioteca de Lecturania con cuentos por nivel" width="1180" height="820" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="band alt" id="gratis">
+    <div class="wrap split">
+      <div class="stack prose" style="gap:1.2rem">
+        <span class="eyebrow">Gratis</span>
+        <h2>Recursos <em>gratis</em></h2>
+        <p class="lead">Un aula, muchas puertas. Materiales listos para usar mañana. Pídelos por WhatsApp y te los envío.</p>
+      </div>
+      <img class="art" src="puertas-dua.jpg" alt="Tres puertas abiertas: ¿Por qué? Implicación. ¿Qué? Representación. ¿Cómo? Acción y expresión." width="1536" height="1024" loading="lazy">
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="offer">
+        <div class="card"><h3>Plantilla de planificación DUA</h3><p>Una hoja para planificar tu clase con opciones en los tres principios.</p><a class="btn" data-wa="r1">Pedirla</a></div>
+        <div class="card"><h3>Tablero de elección</h3><p>Seis formas de mostrar lo aprendido para que tus estudiantes elijan la suya.</p><a class="btn" data-wa="r2">Pedirlo</a></div>
+        <div class="card"><h3>Lista DUA para imprimir</h3><p>Nueve preguntas para revisar si tu clase tiene DUA, en una sola hoja.</p><a class="btn" data-wa="r3">Pedirla</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band alt" id="sqai">
+    <div class="wrap">
+      <div class="soon" style="margin-top:0">
+        <img class="soon-img" src="storyquest.jpg" alt="Pantalla de Story Quest AI: los pasos del cuento, el título y el autor, y el Showcase con la ilustración de un gato y un perro" width="1400" height="546" loading="lazy">
+        <div class="stack" style="gap:.9rem">
+          <span class="tag">En construcción</span>
+          <h3 class="soon-t">Story Quest AI</h3>
+          <p>Una app para que los niños escriban sus propios cuentos en inglés. La inteligencia artificial no escribe por ellos: les hace preguntas para que piensen su historia, y al final cada niño pasa su cuento a su cuaderno.</p>
+          <p class="soon-n">Nace de mi investigación de Maestría con estudiantes de 4to de primaria.</p>
+          <a class="btn" data-wa="sqai">Avísame cuando esté lista</a>
+        </div>
+        <ul class="soon-f">
+          <li><b>Magic Helper</b><span>Preguntas que guían, sin dar la respuesta.</span></li>
+          <li><b>Showcase</b><span>El esquema de su propio cuento: inicio, problema y final.</span></li>
+          <li><b>Magic Paint</b><span>La ilustración de su historia.</span></li>
+          <li><b>Reflexión</b><span>Cómo usé la IA y en qué me ayudó.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ PUBLICACIONES ============ -->
+<section data-view="publicaciones" hidden>
+  <div class="band alt line-hero">
+    <div class="wrap stack prose" style="gap:1.1rem">
+      <span class="eyebrow">Cinthya's Hub</span>
+      <h1>Publicaciones</h1>
+      <p class="lead">Libros, ebooks y el podcast: lo que aprendo en el aula, contado para otras docentes y familias.</p>
+      <div class="facts"><a class="chip jump" href="#libro" data-jump>Un Diario, Mil Aprendizajes</a><a class="chip jump" href="#articulo" data-jump>Artículo IA y DUA</a><a class="chip jump" href="#ebook" data-jump>Ebook DUA en Acción</a><a class="chip jump" href="#podcast-ep" data-jump>Podcast</a></div>
+    </div>
+  </div>
+
+  <div class="band" id="libro">
+    <div class="wrap">
+      <div class="soon book" style="margin-top:0">
+        <img class="bk-img" src="libro-promo2.jpg" alt="Un Diario, Mil Aprendizajes: historias, retos y aprendizajes de maestras y maestros que transforman la educación" width="720" height="788" loading="lazy">
+        <div class="stack" style="gap:.9rem">
+          <span class="tag">En construcción</span>
+          <h3 class="soon-t">Un Diario, Mil Aprendizajes</h3>
+          <p class="bk-sub">Historias, retos y aprendizajes de maestras y maestros que transforman la educación</p>
+          <p>Mi libro de historias reales del aula: las mías y las de otras docentes que conozco. Momentos que nos enseñaron algo sobre la perseverancia, la empatía y la superación, y lo que aprendimos de cada uno.</p>
+          <p class="soon-n">Para docentes que empiezan, padres de familia y estudiantes.</p>
+          <a class="btn" data-wa="libro">Avísame cuando salga</a>
+        </div>
+      </div>
+      <div class="stack prose subhead" style="margin-top:2.6rem"><span class="eyebrow">Muestra del libro</span><h2>Hojea <em>algunas páginas</em></h2><p class="lead">Toca una página para verla en grande. Al final del libro hay hojas para que escribas tus propias historias.</p></div>
+      <div class="pages p6">
+        <button class="pg" type="button" data-set="libro" data-i="0"><img src="libro-p1.jpg" alt="" loading="lazy" width="700" height="906">Portada</button>
+        <button class="pg" type="button" data-set="libro" data-i="1"><img src="libro-p4.jpg" alt="" loading="lazy" width="700" height="906">Prólogo</button>
+        <button class="pg" type="button" data-set="libro" data-i="2"><img src="libro-p6.jpg" alt="" loading="lazy" width="700" height="906">El Regalo que no Esperaba</button>
+        <button class="pg" type="button" data-set="libro" data-i="3"><img src="libro-p26.jpg" alt="" loading="lazy" width="700" height="906">Tu Propio Diario</button>
+        <button class="pg" type="button" data-set="libro" data-i="4"><img src="libro-p27.jpg" alt="" loading="lazy" width="700" height="906">Hojas para escribir</button>
+        <button class="pg" type="button" data-set="libro" data-i="5"><img src="libro-p35.jpg" alt="" loading="lazy" width="700" height="906">Contraportada</button>
+      </div>
+    </div>
+  </div>
+  <div class="band alt" id="articulo">
+    <div class="wrap">
+      <div class="stack prose head">
+        <span class="eyebrow">Artículo de reflexión</span>
+        <h2>Mediación docente con IA <em>desde el DUA</em></h2>
+        <p class="art-en" lang="en">Teacher mediation with artificial intelligence through Universal Design for Learning</p>
+        <p class="art-meta">Cinthya Roque · Maestría en Educación, Universidad La Salle · 2026</p>
+      </div>
+      <div class="art-grid">
+        <div class="card art-card">
+          <h3>Resumen</h3>
+          <p>La inteligencia artificial generativa permite preparar en minutos materiales en distintos formatos y niveles, lo que la convierte en un posible apoyo para el Diseño Universal para el Aprendizaje (DUA). Este artículo analiza sus posibilidades y desafíos, con énfasis en el papel mediador del docente en la educación primaria, a partir de 31 documentos normativos, teóricos y empíricos contrastados con mi experiencia como docente de cuarto de primaria en Bolivia.</p>
+          <p>La conclusión: la IA no garantiza la inclusión por sí misma. Su aporte depende de que el docente decida qué barrera atender, cómo revisar lo que la herramienta produce y de qué manera participan los estudiantes, con formación y apoyo institucional.</p>
+          <div class="facts"><span class="chip">Accesibilidad</span><span class="chip">Educación inclusiva</span><span class="chip">Enseñanza individualizada</span><span class="chip">Formación docente</span><span class="chip">Tecnología educativa</span></div>
+        </div>
+        <div class="art-axes">
+          <div><span class="num">1</span><b>Posibilidades</b><span>La IA amplía las opciones de implicación, representación y acción y expresión.</span></div>
+          <div><span class="num">2</span><b>Desafíos</b><span>Su uso enfrenta retos pedagógicos, éticos y de formación docente.</span></div>
+          <div><span class="num">3</span><b>Mediación docente</b><span>Intencionalidad, reciprocidad, significado, trascendencia y sentimiento de capacidad.</span></div>
+          <a class="btn" href="https://orcid.org/0009-0003-3164-3893" target="_blank" rel="noopener">Ver mi perfil ORCID</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="ebook">
+    <div class="wrap">
+      <div class="stack prose head">
+        <span class="eyebrow">Ebook</span>
+        <h2>DUA en Acción: <em>una guía práctica</em></h2>
+        <p class="lead">43 páginas para entender el DUA y llevarlo el lunes a tu aula: los tres principios, las nueve pautas, ejemplos por nivel y una caja de herramientas. Mira algunas páginas.</p>
+      </div>
+      <div class="pages p4">
+        <button class="pg" type="button" data-set="ebook" data-i="0"><img src="ebook-p1.jpg" alt="" loading="lazy" width="630" height="945">Portada</button>
+        <button class="pg" type="button" data-set="ebook" data-i="1"><img src="ebook-p3.jpg" alt="" loading="lazy" width="694" height="1039">Índice</button>
+        <button class="pg" type="button" data-set="ebook" data-i="2"><img src="ebook-p5.jpg" alt="" loading="lazy" width="694" height="1039">El cambio de mirada</button>
+        <button class="pg" type="button" data-set="ebook" data-i="3"><img src="ebook-p34.jpg" alt="" loading="lazy" width="694" height="1039">Checklist DUA</button>
+      </div>
+      <p class="note">Viene de regalo con la app DUA en Acción.</p>
+      <div class="btn-row" style="margin-top:1rem"><a class="btn" data-wa="app">Quiero la app y el ebook</a></div>
+    </div>
+  </div>
+
+  <div class="band dark" id="podcast-ep">
+    <div class="wrap stack prose" style="gap:1.2rem">
+      <span class="eyebrow">Podcast</span>
+      <h2>DUA en <em>Acción</em></h2>
+      <p class="lead">Episodios cortos para docentes que quieren diseñar clases donde todos sus estudiantes puedan aprender. Escúchalo mientras vas al colegio o preparas tu clase.</p>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap pod">
+      <img class="pod-photo" src="podcast-foto.jpg" alt="Cinthya Roque grabando el podcast" width="966" height="528" loading="lazy">
+      <div class="stack" style="gap:1.2rem">
+        <span class="eyebrow">Último episodio</span>
+        <div class="listen">
+          <p class="s">DUA en Acción · Episodio 1</p>
+          <p class="t">¿Qué es el Diseño Universal para el Aprendizaje y por qué importa?</p>
+          <audio controls preload="none" src="podcast-dua.mp3"></audio>
+          <p style="font-size:.92rem">Cinthya Roque · 7 min</p>
+        </div>
+        <p><a href="https://rss.com/podcasts/dua-en-accion/3262508" target="_blank" rel="noopener">Escúchalo también en RSS.com</a></p>
+        <p>¿Quieres ver todo el proyecto del DUA, con la infografía, el video y los ejemplos? <a href="https://claude.ai/artifact/JbQiHYxqV4B7F78xjieu1u" target="_blank" rel="noopener">Abre el sitio DUA en Acción</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FORMACIÓN ============ -->
+<section data-view="formacion" hidden>
+  <div class="band alt line-hero">
+    <div class="wrap stack prose" style="gap:1.1rem">
+      <span class="eyebrow">Cinthya's Hub</span>
+      <h1>Formación</h1>
+      <p class="lead">Talleres, cursos y clases para docentes, jóvenes y adultos.</p>
+      <div class="facts"><a class="chip jump" href="#talleres-x" data-jump>Talleres</a><a class="chip jump" href="#asesoria" data-jump>Asesoría</a><a class="chip jump" href="#ingles" data-jump>Clases de inglés</a><a class="chip jump" href="#au-pair" data-jump>Au Pair English</a></div>
+    </div>
+  </div>
+
+  <div class="band dark" id="talleres-x">
+    <div class="wrap stack prose" style="gap:1.2rem">
+      <span class="eyebrow">Talleres</span>
+      <h2>Aprende <em>en compañía</em></h2>
+      <p class="lead">Talleres prácticos para docentes. Sales con una clase planificada y con ideas que puedes usar la misma semana.</p>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap split" style="align-items:stretch">
+      <div class="card" style="padding:2rem">
+        <span class="tag">Próximo taller</span>
+        <h2 style="font-size:clamp(1.7rem,3.4vw,2.4rem)">DUA en Acción: <em>planifica una clase para todos</em></h2>
+        <p>Conocemos los tres principios con ejemplos reales y planificamos juntos una clase con opciones para todo el grupo, usando la app DUA en Acción.</p>
+        <a class="btn" data-wa="taller" style="margin-top:.5rem">Quiero inscribirme</a>
+      </div>
+      <div class="card" style="padding:2rem">
+        <dl class="dl">
+          <div><dt>Fecha</dt><dd><b>Próximamente.</b> Inscríbete y te aviso la fecha y la hora.</dd></div>
+          <div><dt>Modalidad</dt><dd>Virtual en vivo (Zoom o Meet)</dd></div>
+          <div><dt>Duración</dt><dd>75 minutos</dd></div>
+          <div><dt>Para</dt><dd>Docentes de primaria y maestras de apoyo</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">Para tu colegio</span><h2>Talleres <em>a medida</em></h2></div>
+      <div class="offer">
+        <div class="card"><h3>DUA en el aula</h3><p>Planificar con los tres principios para que todo el grupo participe.</p></div>
+        <div class="card"><h3>Lectura con el diario DWA</h3><p>Cómo usar el diario y la lectura por niveles para que cada estudiante comprenda a su manera.</p></div>
+        <div class="card"><h3>IA para diseñar experiencias de aprendizaje</h3><p>Crear tu propia app educativa con inteligencia artificial, paso a paso y sin saber programar.</p></div>
+      </div>
+      <div class="btn-row" style="margin-top:1.6rem"><a class="btn" data-wa="colegio">Consultar para mi colegio</a></div>
+    </div>
+  </div>
+  <div class="band" id="asesoria">
+    <div class="wrap split">
+      <div class="stack prose" style="gap:1rem">
+        <span class="eyebrow">Asesoría</span>
+        <h2>Diseñemos <em>tu clase</em></h2>
+        <p class="lead">Revisamos juntos una clase que ya tienes, encontramos las barreras y le agregamos opciones con DUA para que todo tu grupo participe.</p>
+      </div>
+      <div class="stack" style="gap:1rem;align-items:flex-start">
+        <p>Una sesión virtual, a tu ritmo, con tu planificación real.</p>
+        <a class="btn" data-wa="clase">Quiero una asesoría</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band dark" id="ingles">
+    <div class="wrap">
+      <div class="stack prose head" style="gap:1.2rem">
+        <span class="eyebrow">English Classes</span>
+        <h2>Inglés para <em>tu próximo paso</em></h2>
+        <p class="lead">Clases para jóvenes y adultos que necesitan el inglés para viajar, estudiar o trabajar en otro país. Practicamos lo que de verdad vas a usar.</p>
+      </div>
+      <div class="offer" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))">
+        <a class="card" href="#au-pair" data-jump><h3>Au Pair English</h3><p>Programa de 12 semanas para futuras au pairs: familia anfitriona, cuidado de niños, situaciones reales y entrevista.</p><span class="go">Ver el programa →</span></a>
+        <div class="card"><h3>Clases personalizadas</h3><p>Para estudiar en el extranjero, preparar una entrevista o ganar confianza al hablar. Armamos el plan según tu meta.</p><a class="btn" data-wa="ingles">Quiero clases</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="band alt" id="au-pair">
+    <div class="wrap split">
+      <div class="stack" style="gap:1.2rem">
+        <span class="eyebrow">Intercambio cultural</span>
+        <h2>Au Pair <em>English</em></h2>
+        <p class="lead">Inglés práctico para futuras au pairs: presentarte a tu familia anfitriona, cuidar a los niños en el día a día y llegar segura a tu entrevista.</p>
+        <div class="facts"><span class="chip">12 semanas</span><span class="chip">4 módulos</span><span class="chip">Libro, diccionario y app</span></div>
+        <div class="btn-row">
+          <a class="btn" data-wa="aupair">Quiero el programa</a>
+          <a class="btn ghost" href="#muestra-ap" data-jump>Ver la muestra</a>
+        </div>
+      </div>
+      <img class="ap-cover" src="ap-prog-1.jpg" alt="Portada del libro Au Pair English Program" width="700" height="906">
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="stack prose head">
+        <span class="eyebrow">El recorrido</span>
+        <h2>Del primer <em>"Hi, I'm…"</em> a la entrevista</h2>
+        <p class="lead">Cada lección trae palabras nuevas, frases útiles, un diálogo real, práctica y un reto para hablar. Solo 20 minutos al día.</p>
+      </div>
+      <div class="mods">
+        <div style="--c:#E5527A"><span class="wk">Módulo 1 · Semanas 1–3</span><b>Meet My Host Family</b><span>Presentarte, tu personalidad, tu familia y tus intereses.</span></div>
+        <div style="--c:#3A86C8"><span class="wk">Módulo 2 · Semanas 4–6</span><b>Childcare Communication</b><span>Rutinas, instrucciones, emociones, seguridad y conducta.</span></div>
+        <div style="--c:#34A06F"><span class="wk">Módulo 3 · Semanas 7–9</span><b>Real-Life Situations</b><span>Comidas, ir al colegio, imprevistos y mensajes con los papás.</span></div>
+        <div style="--c:#8A5CC7"><span class="wk">Módulo 4 · Semanas 10–12</span><b>Interview Preparation</b><span>Responder las preguntas de la entrevista con fluidez y confianza.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt" id="muestra-ap">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">El libro</span><h2>Au Pair English <em>Program</em></h2><p class="lead">Toca una página para verla en grande.</p></div>
+      <div class="pages">
+        <button class="pg" type="button" data-set="aupair" data-i="0"><img src="ap-prog-1.jpg" alt="" loading="lazy" width="700" height="906">Portada</button>
+        <button class="pg" type="button" data-set="aupair" data-i="1"><img src="ap-prog-2.jpg" alt="" loading="lazy" width="700" height="906">Bienvenida</button>
+        <button class="pg" type="button" data-set="aupair" data-i="2"><img src="ap-prog-3.jpg" alt="" loading="lazy" width="700" height="906">Mapa del curso</button>
+        <button class="pg" type="button" data-set="aupair" data-i="3"><img src="ap-prog-7.jpg" alt="" loading="lazy" width="700" height="906">Lección 1.1</button>
+        <button class="pg" type="button" data-set="aupair" data-i="4"><img src="ap-prog-11.jpg" alt="" loading="lazy" width="700" height="906">Módulo 2</button>
+      </div>
+      <p class="note">5 de las 37 páginas. El libro completo incluye las 18 lecciones, el banco de vocabulario, los guiones de audio, el banco de preguntas de entrevista y la evaluación final.</p>
+
+      <div class="stack prose subhead"><span class="eyebrow">De regalo</span><h2>The Au Pair <em>Dictionary</em></h2><p class="lead">Palabras, expresiones y preguntas en inglés para tu vida como au pair, con su explicación en español. Para consultar antes de la entrevista y en el día a día.</p></div>
+      <div class="pages p3">
+        <button class="pg" type="button" data-set="dict" data-i="0"><img src="ap-dict-1.jpg" alt="" loading="lazy" width="660" height="990">Portada</button>
+        <button class="pg" type="button" data-set="dict" data-i="1"><img src="ap-dict-2.jpg" alt="" loading="lazy" width="660" height="990">Contenido</button>
+        <button class="pg" type="button" data-set="dict" data-i="2"><img src="ap-dict-3.jpg" alt="" loading="lazy" width="660" height="990">Program words</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap split">
+      <div class="stack" style="gap:1.2rem">
+        <span class="eyebrow">La app</span>
+        <h2>Practica <em>desde tu celular</em></h2>
+        <p class="lead">La app acompaña al libro para que practiques donde estés.</p>
+        <ul class="feat">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Las 18 lecciones con frases para escuchar y repetir.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>60 palabras con tarjetas y quiz.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>6 audios con preguntas de comprensión.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span>Simulador de entrevista: 40 preguntas y un minuto para responder en voz alta.</span></li>
+        </ul>
+        <p style="font-size:.95rem">Exclusiva para estudiantes del programa.</p>
+        <div class="btn-row"><a class="btn" data-wa="aupair">Quiero inscribirme</a></div>
+      </div>
+      <div class="phones">
+        <img src="ap-app-home.jpg" alt="Inicio de la app Au Pair English" width="520" height="1125" loading="lazy">
+        <img src="ap-app-words.jpg" alt="Tarjetas de vocabulario de la app" width="520" height="1125" loading="lazy">
+        <img src="ap-app-interview.jpg" alt="Simulador de entrevista de la app" width="520" height="1125" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PORTAFOLIO ============ -->
+<section data-view="portafolio" hidden>
+  <div class="band dark">
+    <div class="wrap stack prose" style="gap:1.2rem">
+      <span class="eyebrow">Portafolio</span>
+      <h1>Mi trabajo <em>en el aula</em></h1>
+      <p class="lead">Lecciones, juegos y apps que diseñé para mis clases de inglés de 4to de primaria y para otros docentes. Cada uno nace de una necesidad real de mis estudiantes. Toca una imagen para verla en grande.</p>
+      <div class="facts"><a class="chip jump" href="#pf-lecciones" data-jump>Lecciones interactivas</a><a class="chip jump" href="#pf-juegos" data-jump>Juegos para aprender</a><a class="chip jump" href="#pf-escritura" data-jump>Escritura y DUA</a><a class="chip jump" href="#pf-evaluacion" data-jump>Evaluación y docentes</a></div>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap">
+      <a class="feat-case" href="#caso" data-nav="caso">
+        <img src="pf-museum.jpg" alt="" loading="lazy" width="960" height="600">
+        <span class="stack" style="gap:.6rem"><span class="tag">Caso destacado</span><b>Un museo de historia natural hecho por 4to</b><span class="muted">Ocho salas, ocho equipos y una gran pregunta. Cómo diseñé el proyecto, los roles, las rúbricas y la autoevaluación.</span><span class="go">Ver el caso completo →</span></span>
+      </a>
+    </div>
+  </div>
+
+  <div class="band" id="pf-lecciones">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">Lecciones interactivas</span><h2>Clases que se <em>proyectan y se viven</em></h2><p class="lead">Presentaciones de cada unidad con la pregunta central, la agenda del día, vocabulario y actividades para participar.</p></div>
+      <div class="works">
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="0" aria-label="Ver captura de Why Do We Dream?"><img src="pf-why-dream.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">PEP · Indagación</span><h3>Why Do We Dream?</h3><p>Unidad de dos semanas para 4to: pregunta central, preguntas que la desarman, agenda del día y puntos de clase.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="1" aria-label="Ver captura de How Do We Explain Prehistoric Times?"><img src="pf-t5-prehistoric.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">PEP · Vocabulario</span><h3>How Do We Explain Prehistoric Times?</h3><p>Presentación del Topic 5 con la idea central, los elementos del PEP, vocabulario y juegos para cada clase.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="2" aria-label="Ver captura de Our Natural History Museum"><img src="pf-museum.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Aprendizaje por proyectos</span><h3>Our Natural History Museum</h3><p>Proyecto final del Topic 5: ocho salas, un equipo por sala, recorrido en 3D, plan de trabajo y habilidades.</p><a class="go wk-link" href="#caso" data-nav="caso">Ver el caso completo →</a></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="3" aria-label="Ver captura de What Would Animals Say to Us?"><img src="pf-t8-animals.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Gramática en contexto</span><h3>What Would Animals Say to Us?</h3><p>Topic 8: diálogos entre animales y una niña para descubrir el estilo directo e indirecto.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="4" aria-label="Ver captura de What Is Action? / ¿Qué es una acción?"><img src="pf-action.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Bilingüe · PEP</span><h3>What Is Action? / ¿Qué es una acción?</h3><p>Presentación bilingüe sobre qué es una acción en el PEP, con un muro de ladrillos y pasos para escribir la propia.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt" id="pf-juegos">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">Juegos para aprender</span><h2>Repasar <em>jugando en equipo</em></h2><p class="lead">Juegos para la TV del aula o las tablets, con niveles, tiempo y puntos para que todos participen.</p></div>
+      <div class="works">
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="5" aria-label="Ver captura de The Moonstone Heist"><img src="pf-moonstone.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Escape room</span><h3>The Moonstone Heist</h3><p>Escape room por equipos para practicar el estilo indirecto y el pasado simple resolviendo pistas.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="6" aria-label="Ver captura de Find the Impostor Verb"><img src="pf-impostor.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Gamificación</span><h3>Find the Impostor Verb</h3><p>Cuatro verbos, uno no corresponde: hay que encontrarlo antes del "BOOM". Repaso de tiempos verbales.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="7" aria-label="Ver captura de Stone Age Game Show"><img src="pf-stoneage.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Trabajo en equipo</span><h3>Stone Age Game Show</h3><p>Concurso con seis juegos (ruleta, trivia, verdadero o falso y más) para repasar el Topic 5 en equipos.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="8" aria-label="Ver captura de Echo&#x27;s Animal News"><img src="pf-echo.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Niveles · Apoyos</span><h3>Echo&#x27;s Animal News</h3><p>Niveles para practicar reported speech con un loro reportero, con ayudas en español y lectura en voz alta.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="9" aria-label="Ver captura de Past Tense Time Machine"><img src="pf-timemachine.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Gramática</span><h3>Past Tense Time Machine</h3><p>Pasado simple, continuo y perfecto en tres modos: tablets, carrera de la clase o juego en la TV.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="pf-escritura">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">Escritura y DUA</span><h2>Varias formas de <em>entrar y de mostrar</em></h2><p class="lead">Apps y tableros que ofrecen opciones para planificar, escribir y demostrar lo aprendido.</p></div>
+      <div class="works">
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="10" aria-label="Ver captura de Animal Story Lab"><img src="pf-storylab.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Escritura guiada</span><h3>Animal Story Lab</h3><p>Paso a paso para planificar, leer un modelo, corregir y escribir una historia con diálogo.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="11" aria-label="Ver captura de Dino Story Egg"><img src="pf-dino.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Adaptación curricular</span><h3>Dino Story Egg</h3><p>Escritura narrativa con apoyos visuales y metas cortas: cada paso hace crecer el huevo hasta que nace el dinosaurio.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="17" aria-label="Ver captura de Michael's Story Stage"><img src="pf-michael.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Adaptación curricular</span><h3>Michael's Story Stage</h3><p>Escritura narrativa adaptada al interés de un estudiante por la música: cada paso del cuento gana una letra hasta abrir el telón. Con audio y apoyo en español.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="12" aria-label="Ver captura de Show What I Learned"><img src="pf-showwhat.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">DUA · Expresión</span><h3>Show What I Learned</h3><p>Tablero de elección: cada estudiante decide cómo mostrar lo que aprendió (podcast, video, cómic y más).</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="13" aria-label="Ver captura de Vocabulary Word Choice Board"><img src="pf-choiceboard.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">DUA · Elección</span><h3>Vocabulary Word Choice Board</h3><p>Seis tareas de vocabulario con la misma meta; cada estudiante elige la que más le acomoda.</p></article>
+      </div>
+      <div class="stack prose subhead" id="testimonio" style="margin-top:2.6rem"><span class="eyebrow">Lo que dicen</span><h2>Testimonio de <em>una maestra de apoyo</em></h2><p class="lead">Sobre las apps adaptadas que preparé para un estudiante que necesitaba otra forma de entrar al inglés.</p></div>
+      <figure class="testi">
+        <span class="testi-mark" aria-hidden="true">“</span>
+        <blockquote>
+          <p class="testi-lead">Las aplicaciones desarrolladas y facilitadas por la Miss Cinthya han representado un recurso de gran valor para nuestro estudiante.</p>
+          <p class="testi-sub">Se han observado los siguientes avances:</p>
+          <ul>
+            <li><b>Participación:</b> favorece la aceptación y participación en la asignatura de Inglés, área a la que mostraba resistencia y poco interés.</li>
+            <li><b>Sentido del idioma:</b> comprende la utilidad del inglés para su aprendizaje actual y para comunicarse en el futuro.</li>
+            <li><b>Tecnología:</b> ha favorecido la aceptación y el uso de herramientas tecnológicas, que inicialmente rechazaba. Ahora las utiliza y acepta en todas las materias requeridas.</li>
+            <li><b>Aprendizaje:</b> fortalece conceptos y temáticas de forma interactiva en menor tiempo. Por cómo aprende, el estudiante necesita conceptos claros, cortos y llamativos, y las herramientas le ofrecen todo esto.</li>
+            <li><b>Evaluación:</b> le permite demostrar sus aprendizajes mediante formatos más accesibles y motivadores.</li>
+          </ul>
+          <p class="testi-end">El trabajo realizado por la Miss ejemplifica cómo la creatividad, el interés, la iniciativa y la adaptación de recursos pedagógicos pueden transformar las experiencias de aprendizaje y contribuir a una educación verdadera y accesible para todos.</p>
+        </blockquote>
+        <figcaption>Maestra de apoyo · 4to de primaria</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="band alt" id="pf-evaluacion">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">Evaluación y docentes</span><h2>Evaluar <em>con evidencias</em></h2><p class="lead">Herramientas para evaluar, organizar la clase, explicar las notas y compartir lo que aprendo con otros docentes.</p></div>
+      <div class="works">
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="14" aria-label="Ver captura de Topic 5 &amp; Topic 8 Test"><img src="pf-test.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Evaluación digital</span><h3>Topic 5 &amp; Topic 8 Test</h3><p>Examen en tablets por código QR, con partes por habilidad y corrección automática.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="15" aria-label="Ver captura de Cuaderno Pedagógico"><img src="pf-cuaderno.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Evaluación formativa</span><h3>Cuaderno Pedagógico</h3><p>App para docentes: descriptores por estudiante que ayudan a explicar cada nota a las familias.</p></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="18" aria-label="Ver captura de Rex, asistente de voz"><img src="pf-rex3.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Gestión del aula</span><h3>Rex, asistente de voz</h3><p>Asistente para el aula que responde a "Hey Rex": pone el temporizador, elige estudiantes al azar, arma grupos, propone pausas activas, mide el ruido y lleva los puntos de la clase.</p><a class="go wk-link" href="https://reliable-zabaione-4cc8e9.netlify.app/" target="_blank" rel="noopener">Pruébalo →</a><span class="wk-note">Se abre en Google Chrome y pide permiso para usar el micrófono.</span></article>
+        <article class="wk"><button class="wk-img" type="button" data-set="port" data-i="16" aria-label="Ver captura de IA para diseñar experiencias de aprendizaje"><img src="pf-taller-ia.jpg" alt="" loading="lazy" width="960" height="600"></button><span class="wk-tag">Formación docente</span><h3>IA para diseñar experiencias de aprendizaje</h3><p>Miniapp del taller que di a docentes: paso a paso, prompts, galería de apps y buenas prácticas.</p></article>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============ CASO: MUSEO ============ -->
+<section data-view="caso" hidden>
+  <div class="band dark">
+    <div class="wrap split">
+      <div class="stack" style="gap:1.2rem">
+        <a class="back-link" href="#portafolio" data-nav="portafolio">← Volver al portafolio</a>
+        <span class="eyebrow">Caso destacado</span>
+        <h1>Un museo de historia natural <em>hecho por 4to</em></h1>
+        <p class="lead">Cómo convertí la unidad <i>How do we explain prehistoric times?</i> en un proyecto donde mis estudiantes investigaron, construyeron y explicaron en inglés un museo de ocho salas, y cómo lo evalué paso a paso.</p>
+        <div class="facts"><span class="chip">4to de primaria</span><span class="chip">Inglés</span><span class="chip">8 salas</span><span class="chip">Equipos de 3 y 4</span><span class="chip">Evaluación por fases</span></div>
+      </div>
+      <img class="cs-hero" src="pf-museum.jpg" alt="Pantalla principal del museo: Our Natural History Museum" width="960" height="600">
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">01 · El reto</span><h2>Evaluar una unidad <em>con una experiencia real</em></h2></div>
+      <div class="offer">
+        <div class="card"><span class="num">1</span><h3>Una evidencia auténtica</h3><p>Que la unidad terminara con un producto real para visitantes, no solo con una prueba escrita.</p></div>
+        <div class="card"><span class="num">2</span><h3>Un rol para cada estudiante</h3><p>Que nadie se quedara mirando: cada integrante tiene una tarea y una parte de la sala que explicar.</p></div>
+        <div class="card"><span class="num">3</span><h3>Hablar en inglés con sentido</h3><p>Que usaran el vocabulario de la unidad para explicar, responder preguntas y guiar a otros.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">02 · El diseño</span><h2>Ocho salas, <em>una gran pregunta</em></h2><p class="lead">Cada equipo construye una sala. Juntas, las salas responden la pregunta de la unidad: <b>How do we explain prehistoric times?</b> Cada sala tiene su pregunta guía, lo que la exhibición debe mostrar, un banco de palabras y su concepto clave, habilidad ATL y atributo del perfil.</p></div>
+      <div class="rooms"><div class="room"><span class="rn">1</span><b>Types of Fossils</b><span>How do fossils tell us about the past?</span></div><div class="room"><span class="rn">2</span><b>How to Be a Paleontologist</b><span>What does a paleontologist do, and how?</span></div><div class="room"><span class="rn">3</span><b>Earth's Timeline</b><span>How can we show 4.6 billion years?</span></div><div class="room"><span class="rn">4</span><b>How Did Life Begin on Earth?</b><span>What were the first living things, and where did they live?</span></div><div class="room"><span class="rn">5</span><b>La Brea Tar Pits</b><span>How did sticky tar trap animals and keep their bones?</span></div><div class="room"><span class="rn">6</span><b>Timeline of Our Ancestors</b><span>How have humans changed over time?</span></div><div class="room"><span class="rn">7</span><b>Prehistoric Animals Still Alive</b><span>Why have some animals survived for millions of years?</span></div><div class="room"><span class="rn">8</span><b>The World of the Dinosaurs</b><span>What was life like when dinosaurs lived on Earth?</span></div></div>
+      <div class="cs-two">
+        <div class="card"><h3>Roles del equipo</h3><ul class="cs-list"><li><b>Curator:</b> mantiene al equipo en marcha y revisa la lista.</li><li><b>Researcher:</b> busca datos y anota las fuentes.</li><li><b>Designer:</b> planifica y construye la exhibición.</li><li><b>Writer:</b> escribe las etiquetas y los textos.</li><li><b>Guide:</b> todos. Cada estudiante explica una parte de la sala.</li></ul></div>
+        <div class="card"><h3>Acuerdos del museo</h3><ul class="cs-list"><li>We listen when someone is talking.</li><li>Everyone has a job in the team.</li><li>We speak English in our museum.</li><li>We say where our information comes from.</li></ul><p class="note" style="margin-top:.4rem">Incluí además una guía sencilla para citar fuentes en formato APA.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">03 · El proceso</span><h2>Siete pasos, <em>del asombro a la reflexión</em></h2></div>
+      <ol class="stackcards steps-stack">
+        <li class="sc" style="--i:0;--bgc:#F4C9D8;--fgc:#4A1E36"><span class="sc-n">01</span><div class="sc-body"><h3>Wonder</h3><p>Visitamos las 8 salas y anotamos qué queremos saber.</p></div></li>
+        <li class="sc" style="--i:1;--bgc:#D4A24C;--fgc:#3A1628"><span class="sc-n">02</span><div class="sc-body"><h3>Choose</h3><p>Formamos los grupos y elegimos un tema.</p></div></li>
+        <li class="sc" style="--i:2;--bgc:#A9B78F;--fgc:#22301A"><span class="sc-n">03</span><div class="sc-body"><h3>Plan</h3><p>Lluvia de ideas, roles, materiales y tiempos.</p></div></li>
+        <li class="sc" style="--i:3;--bgc:#C8734E;--fgc:#FFFFFF"><span class="sc-n">04</span><div class="sc-body"><h3>Research</h3><p>Buscamos datos y escribimos las fuentes.</p></div></li>
+        <li class="sc" style="--i:4;--bgc:#9C3D63;--fgc:#FFFFFF"><span class="sc-n">05</span><div class="sc-body"><h3>Build</h3><p>Construimos la exhibición de nuestra sala.</p></div></li>
+        <li class="sc" style="--i:5;--bgc:#4A1E36;--fgc:#FCEBD9"><span class="sc-n">06</span><div class="sc-body"><h3>Open</h3><p>Somos guías del museo para los visitantes.</p></div></li>
+        <li class="sc" style="--i:6;--bgc:#F3E3C9;--fgc:#4A1E36"><span class="sc-n">07</span><div class="sc-body"><h3>Reflect</h3><p>"I used to think… Now I think…"</p></div></li>
+      </ol>
+      <img class="cs-shot" src="cs-plan.jpg" alt="Pantalla Our Plan del museo con los siete pasos" width="960" height="600" loading="lazy">
+    </div>
+  </div>
+
+  <div class="band alt">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">04 · La evaluación</span><h2>El museo <em>es la evaluación</em></h2><p class="lead">Los criterios de éxito se comparten desde el primer día, para que cada equipo sepa cómo se ve un gran trabajo. Evalúo el proceso y el producto, no solo el resultado final.</p></div>
+      <div class="tbl-wrap">
+        <table class="rubric">
+          <thead><tr><th scope="col">Criterio</th><th scope="col"><i class="lv b">B</i>Beginning</th><th scope="col"><i class="lv d">D</i>Developing</th><th scope="col"><i class="lv a">A</i>Achieving</th><th scope="col"><i class="lv e">E</i>Exceeding</th></tr></thead>
+          <tbody><tr><th scope="row"><b>Knowledge</b><span>Lo que sé de mi sala</span></th><td>I name some facts with help.</td><td>I explain some facts and use a few key words.</td><td>I explain my room clearly with key vocabulary.</td><td>I explain, connect ideas and answer “why” questions.</td></tr><tr><th scope="row"><b>Exhibit</b><span>Lo que ven los visitantes</span></th><td>Our exhibit is started, but ideas are hard to see.</td><td>Our exhibit shows some ideas; some labels are missing.</td><td>Our exhibit shows every must-have with clear labels.</td><td>Our exhibit is creative, accurate and lets visitors interact.</td></tr><tr><th scope="row"><b>Museum guide</b><span>Hablar en inglés</span></th><td>I read or speak with a lot of help.</td><td>I speak in English with some pauses and help.</td><td>I explain clearly in English and look at my visitors.</td><td>I explain with confidence and answer visitors' questions.</td></tr><tr><th scope="row"><b>ATL & teamwork</b><span>Mi rol en el equipo</span></th><td>I need reminders to do my role.</td><td>I do my role most of the time.</td><td>I do my role, help my team and use my time well.</td><td>I lead by example and help my team solve problems.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="cs-two" style="margin-top:1.6rem">
+        <div class="stack" style="gap:.8rem">
+          <h3 class="cs-h3">Autoevaluación con habilidades ATL</h3>
+          <p class="muted">Cada estudiante se mira a sí mismo con frases en primera persona, en las cuatro habilidades del proyecto: sociales, autogestión, investigación y comunicación.</p>
+          <ul class="cs-list"><li>I listen, share the work and help my group.</li><li>I bring my materials and finish my job on time.</li><li>I find facts in books and websites and write the source.</li><li>I use key words and speak clearly.</li></ul>
+        </div>
+        <img class="cs-shot" src="cs-skills.jpg" alt="Pantalla de habilidades ATL del museo" width="960" height="600" loading="lazy">
+      </div>
+      <div class="card cs-essay">
+        <div class="stack" style="gap:.8rem">
+          <span class="eyebrow">En la misma unidad</span>
+          <h3 class="cs-h3">También evalúo la planificación de la escritura</h3>
+          <p class="muted">Para el ensayo narrativo del Topic 5, la planificación tiene su propia rúbrica. Así el estudiante recibe puntos por pensar antes de escribir, no solo por el texto final.</p>
+          <table class="mini-rub"><tbody>
+            <tr><th>Characters &amp; setting</th><td>Names the characters and says where and when the story happens.</td><td class="pts">10</td></tr>
+            <tr><th>Sequence of events</th><td>Plans the beginning, middle and end, with the events in order.</td><td class="pts">15</td></tr>
+            <tr><th>Problem &amp; solution</th><td>Shows the problem in the story and how it is solved.</td><td class="pts">10</td></tr>
+            <tr><th>Key ideas &amp; words</th><td>Writes short notes and useful words to prepare the essay.</td><td class="pts">10</td></tr>
+            <tr class="tot"><th colspan="2">Planning &amp; Organizing</th><td class="pts">45</td></tr>
+          </tbody></table>
+        </div>
+        <img class="cs-shot" src="pf-essay.jpg" alt="App How to Write a Narrative Essay del Topic 5" width="960" height="600" loading="lazy">
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="stack prose head"><span class="eyebrow">05 · Las herramientas</span><h2>Lo que diseñé <em>para este proyecto</em></h2></div>
+      <div class="works">
+        <article class="wk"><img class="wk-plain" src="pf-museum.jpg" alt="" loading="lazy" width="960" height="600"><span class="wk-tag">App del proyecto</span><h3>Our Natural History Museum</h3><p>El espacio de trabajo de cada sala: lo que debe mostrar, el plan, los roles, los materiales y el progreso de cada equipo.</p></article>
+        <article class="wk"><img class="wk-plain" src="pf-essay.jpg" alt="" loading="lazy" width="960" height="600"><span class="wk-tag">Escritura</span><h3>How to Write a Narrative Essay</h3><p>Cinco pasos para planificar, organizar, conectar, escribir y revisar un ensayo narrativo sobre fósiles.</p></article>
+        <article class="wk"><img class="wk-plain" src="pf-stoneage.jpg" alt="" loading="lazy" width="960" height="600"><span class="wk-tag">Repaso</span><h3>Stone Age Game Show</h3><p>Seis juegos por equipos para repasar el vocabulario y las ideas de la unidad antes de abrir el museo.</p></article>
+      </div>
+    </div>
+  </div>
+
+  <div class="band dark">
+    <div class="wrap stack prose" style="gap:1.1rem">
+      <span class="eyebrow">¿Y en tu colegio?</span>
+      <h2>Diseñemos un proyecto así <em>para tu grupo</em></h2>
+      <p class="lead">Te acompaño a convertir una unidad en un proyecto con roles, rúbricas claras y una evidencia real de aprendizaje.</p>
+      <div class="btn-row"><a class="btn" data-wa="proyecto">Quiero diseñar un proyecto</a><a class="btn ghost" href="#portafolio" data-nav="portafolio">Ver más trabajos</a></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-brand"><img src="logo-hub.png" alt="Logo de Cinthya's Hub" width="320" height="320" loading="lazy">
+    <div class="stack" style="gap:.3rem">
+      <b style="font-family:var(--f-display);font-size:1.2rem">Cinthya's <span class="hub">Hub</span></b>
+      <p>Educación que inspira, ideas que transforman</p>
+      <p>Made by Miss Cinthya · Cinthya Roque</p>
+    </div>
+    </div>
+    <div class="stack" style="gap:.6rem;align-items:flex-start">
+      <a class="btn" data-wa="hola">Escríbeme por WhatsApp</a>
+      <p>+591 78884586</p>
+    </div>
+  </div>
+</footer>
+
+<div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-label="Páginas de muestra" hidden>
+  <div class="vbox">
+    <div class="vbar"><span id="vlabel"></span><button class="small-btn" type="button" id="vclose">Cerrar</button></div>
+    <img id="vimg" alt="">
+    <div class="vbar"><button class="small-btn" type="button" id="vprev">← Anterior</button><span id="vcount" style="font-family:var(--f-body);font-size:.95rem;color:var(--muted)"></span><button class="small-btn" type="button" id="vnext">Siguiente →</button></div>
+  </div>
+</div>
+
+<script>
+const WA="59178884586";
+const MSG={
+  diario:"Hola Cinthya, quiero el diario DWA completo.",
+  lecturania:"Hola Cinthya, quiero probar la app Lecturania.",
+  app:"Hola Cinthya, quiero información sobre la app DUA en Acción.",
+  taller:"Hola Cinthya, quiero inscribirme al próximo taller DUA en Acción.",
+  colegio:"Hola Cinthya, quiero información sobre un taller para mi colegio.",
+  r1:"Hola Cinthya, ¿me puedes enviar la plantilla de planificación DUA?",
+  r2:"Hola Cinthya, ¿me puedes enviar el tablero de elección?",
+  r3:"Hola Cinthya, ¿me puedes enviar la lista DUA para imprimir?",
+  proyecto:"Hola Cinthya, vi tu caso del museo y quiero diseñar un proyecto así para mi grupo.",
+  sqai:"Hola Cinthya, avísame cuando Story Quest AI esté lista.",
+  libro:"Hola Cinthya, avísame cuando salga tu libro Un Diario, Mil Aprendizajes.",
+  aupair:"Hola Cinthya, quiero información sobre el programa Au Pair English.",
+  clase:"Hola Cinthya, quiero ayuda para diseñar mi clase.",
+  ingles:"Hola Cinthya, quiero información sobre tus clases de inglés.",
+  materiales:"Hola Cinthya, quiero consultar por materiales o apps para mi grupo.",
+  hola:"Hola Cinthya, vi tu página Cinthya's Hub."
+};
+document.querySelectorAll("[data-wa]").forEach(a=>{ a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(MSG[a.dataset.wa]); a.target="_blank"; a.rel="noopener"; });
+
+/* vistas */
+const views=[...document.querySelectorAll("[data-view]")];
+function show(id,scroll){
+  const ALIAS={museo:"caso",aula:"portafolio",diario:"recursos",dua:"recursos",teachers:"recursos",proyectos:"recursos",podcast:"publicaciones",aupair:"formacion",english:"formacion",talleres:"formacion"};
+  if(ALIAS[id]) id=ALIAS[id];
+  if(!views.some(v=>v.dataset.view===id)) id="inicio";
+  views.forEach(v=>v.hidden=v.dataset.view!==id);
+  document.querySelectorAll(".nav a").forEach(a=>{ if(a.dataset.nav===(id==="caso"?"portafolio":id)) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("[data-view] video,[data-view] audio").forEach(m=>{ if(m.closest("[data-view]").hidden) m.pause(); });
+  const cur=document.querySelector('.nav a[aria-current="page"]'); if(cur) cur.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(scroll!==false) window.scrollTo({top:0});
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-nav]"); if(!a) return;
+  e.preventDefault(); show(a.dataset.nav, !a.dataset.go);
+  if(a.dataset.go){ const t=document.getElementById(a.dataset.go); if(t) t.scrollIntoView(); }
+  try{ history.replaceState(null,"","#"+a.dataset.nav); }catch(_){}
+});
+document.querySelectorAll('a[data-jump]').forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"}); }));
+document.querySelectorAll('a[href="#muestra"]').forEach(a=>a.addEventListener("click",e=>{ e.preventDefault(); document.getElementById("muestra").scrollIntoView({behavior:"smooth"}); }));
+show((location.hash||"#inicio").slice(1),false);
+
+/* visor de páginas */
+const SETS={
+  diario:[["diario-p1.jpg","Portada"],["diario-p2.jpg","Índice"],["diario-p12.jpg","Discover · Story map"],["diario-p16.jpg","Reflect · Flor"],["diario-p24.jpg","Investigate · Fact or opinion"]],
+  ebook:[["ebook-p1.jpg","Portada"],["ebook-p3.jpg","Índice"],["ebook-p5.jpg","El cambio de mirada"],["ebook-p34.jpg","Checklist DUA"]],
+  aupair:[["ap-prog-1.jpg","Portada"],["ap-prog-2.jpg","Bienvenida"],["ap-prog-3.jpg","Mapa del curso"],["ap-prog-7.jpg","Lección 1.1"],["ap-prog-11.jpg","Módulo 2"]],
+  port:[["pf-why-dream.jpg", "Why Do We Dream?"], ["pf-t5-prehistoric.jpg", "How Do We Explain Prehistoric Times?"], ["pf-museum.jpg", "Our Natural History Museum"], ["pf-t8-animals.jpg", "What Would Animals Say to Us?"], ["pf-action.jpg", "What Is Action? / ¿Qué es una acción?"], ["pf-moonstone.jpg", "The Moonstone Heist"], ["pf-impostor.jpg", "Find the Impostor Verb"], ["pf-stoneage.jpg", "Stone Age Game Show"], ["pf-echo.jpg", "Echo's Animal News"], ["pf-timemachine.jpg", "Past Tense Time Machine"], ["pf-storylab.jpg", "Animal Story Lab"], ["pf-dino.jpg", "Dino Story Egg"], ["pf-showwhat.jpg", "Show What I Learned"], ["pf-choiceboard.jpg", "Vocabulary Word Choice Board"], ["pf-test.jpg", "Topic 5 & Topic 8 Test"], ["pf-cuaderno.jpg", "Cuaderno Pedagógico"], ["pf-taller-ia.jpg", "IA para diseñar experiencias de aprendizaje"], ["pf-michael.jpg", "Michael's Story Stage"], ["pf-rex3.jpg", "Rex, asistente de voz"]],
+  libro:[["libro-p1.jpg", "Portada"], ["libro-p4.jpg", "Prólogo"], ["libro-p6.jpg", "El Regalo que no Esperaba"], ["libro-p26.jpg", "Tu Propio Diario"], ["libro-p27.jpg", "Hojas para escribir"], ["libro-p35.jpg", "Contraportada"]],
+  dict:[["ap-dict-1.jpg","Portada"],["ap-dict-2.jpg","Contenido"],["ap-dict-3.jpg","Program words"]]
+};
+const v=document.getElementById("viewer"), vi=document.getElementById("vimg"); let S=SETS.diario,k=0,back=null;
+function set(i){ k=(i+S.length)%S.length; vi.src=S[k][0]; vi.alt="Página de muestra: "+S[k][1]; document.getElementById("vlabel").textContent=S[k][1]; document.getElementById("vcount").textContent=(k+1)+" de "+S.length; }
+document.querySelectorAll(".pg,.wk-img").forEach(b=>b.addEventListener("click",()=>{ back=b; S=SETS[b.dataset.set]; document.querySelector(".vbox").classList.toggle("wide",b.dataset.set==="port"); set(+b.dataset.i); v.hidden=false; document.getElementById("vclose").focus(); }));
+function close(){ v.hidden=true; if(back) back.focus(); }
+document.getElementById("vclose").addEventListener("click",close);
+document.getElementById("vprev").addEventListener("click",()=>set(k-1));
+document.getElementById("vnext").addEventListener("click",()=>set(k+1));
+v.addEventListener("click",e=>{ if(e.target===v) close(); });
+document.addEventListener("keydown",e=>{ if(v.hidden) return; if(e.key==="Escape") close(); if(e.key==="ArrowRight") set(k+1); if(e.key==="ArrowLeft") set(k-1); });
+</script>
+
+<!-- ============ MOVIMIENTO ============ -->
+<style id="motion">
+@keyframes mRise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes mPop{0%{opacity:0;transform:scale(.8) rotate(-10deg)}65%{opacity:1;transform:scale(1.04) rotate(1.5deg)}100%{opacity:1;transform:none}}
+@keyframes mFloat{0%,100%{translate:0 0}50%{translate:0 -12px}}
+@keyframes mBlink{50%{opacity:0}}
+@keyframes mSpark{0%,100%{opacity:1;transform:scale(1) rotate(0)}50%{opacity:.55;transform:scale(1.3) rotate(10deg)}}
+@keyframes mShine{from{transform:translateX(-160%) skewX(-20deg)}to{transform:translateX(320%) skewX(-20deg)}}
+@keyframes mShineLoop{0%{transform:translateX(-160%) skewX(-20deg)}22%,100%{transform:translateX(320%) skewX(-20deg)}}
+@keyframes mGlow{0%,100%{box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 0 rgba(212,162,76,.55)}50%{box-shadow:0 26px 60px rgba(0,0,0,.45),0 0 0 16px rgba(212,162,76,0)}}
+@keyframes mView{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* portada */
+.me > .stack > *{animation:mRise .9s cubic-bezier(.2,.7,.2,1) both}
+.me > .stack > :nth-child(2){animation-delay:.15s}
+.me > .stack > :nth-child(3){animation-delay:.3s}
+.me > .stack > :nth-child(4){animation-delay:.45s}
+.path li{animation:mRise .7s cubic-bezier(.2,.7,.2,1) both}
+.path li:nth-child(1){animation-delay:.5s}.path li:nth-child(2){animation-delay:.6s}.path li:nth-child(3){animation-delay:.7s}.path li:nth-child(4){animation-delay:.8s}.path li:nth-child(5){animation-delay:.9s}
+.me-side{animation:mFloat 6s 1.6s ease-in-out infinite}
+.badge{animation:mPop 1.2s .2s cubic-bezier(.2,.7,.2,1) backwards,mGlow 3.6s 1.6s ease-in-out infinite;transition:transform .25s ease-out;will-change:transform}
+.badge-t svg{animation:mSpark 2.4s ease-in-out infinite;transform-origin:center}
+.me-side .role{animation:mRise .9s .7s cubic-bezier(.2,.7,.2,1) both}
+/* estela rosada con brillos */
+.sw-w{white-space:nowrap}
+.sw-c{opacity:0}
+.sw-c.on{animation:swIn 1s ease-out forwards}
+.sw-c.out{opacity:1;animation:swOut .5s ease-in forwards}
+@keyframes swIn{0%{opacity:0;color:#fff;text-shadow:0 0 .3em #ff6fb5,0 0 .8em #ff3d9a;filter:blur(3px)}30%{opacity:1;color:#FFD3EA;text-shadow:0 0 .25em #ff7fc0,0 0 .7em #ff4fa6;filter:blur(0)}100%{opacity:1}}
+@keyframes swOut{to{opacity:0;filter:blur(3px)}}
+.sw-comet{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);border-radius:50%;background:radial-gradient(circle,#fff 0 16%,#FFC2E1 30%,rgba(255,92,170,.6) 52%,transparent 72%);box-shadow:0 0 calc(var(--s) * .7) calc(var(--s) * .2) rgba(255,90,170,.5);pointer-events:none;z-index:3;transition:opacity .5s}
+.sw-tr{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle,rgba(255,190,225,.85),rgba(255,80,160,.35) 45%,transparent 70%);transform:translate(-50%,-50%);pointer-events:none;z-index:2;animation:swTr .8s ease-out forwards}
+@keyframes swTr{to{opacity:0;transform:translate(-50%,-50%) scale(.15)}}
+.sw-sp{position:absolute;width:var(--z);height:var(--z);pointer-events:none;z-index:4;filter:drop-shadow(0 0 3px currentColor) drop-shadow(0 0 6px rgba(255,80,160,.7));animation:swSp var(--t) ease-out forwards}
+.sw-sp::before{content:"";position:absolute;inset:0;background:currentColor;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%)}
+@keyframes swSp{0%{transform:translate(-50%,-50%) scale(0) rotate(0);opacity:1}30%{transform:translate(-50%,-50%) scale(1) rotate(50deg);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(0) rotate(170deg);opacity:0}}
+
+/* barra de progreso */
+.scroll-bar{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);height:3px;background:linear-gradient(90deg,var(--gold),var(--accent));transform-origin:0 50%;transform:scaleX(0);z-index:40;pointer-events:none}
+
+/* aparecer al bajar */
+.rv{opacity:0;transform:translateY(40px) scale(.97);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv.from-l{transform:translateX(-60px)}
+.rv.from-r{transform:translateX(60px)}
+.rv.zoom{transform:scale(.86) rotate(-2deg)}
+.rv.in{opacity:1;transform:none}
+
+/* subrayado dorado en los títulos */
+h2 em{background:linear-gradient(var(--gold),var(--gold)) no-repeat 0 96%/0% .09em;transition:background-size 1.1s .25s cubic-bezier(.2,.7,.2,1)}
+h2.seen em{background-size:100% .09em}
+
+/* tarjetas e imágenes con profundidad */
+.line,.feat-case,.pf-teaser,.pg,.card{transition:transform .25s ease-out,box-shadow .25s}
+.line:hover,.feat-case:hover,.pg:hover,a.card:hover{box-shadow:0 26px 50px rgba(74,30,54,.22)}
+.wk-img{transition:transform .25s ease-out}
+
+/* brillo en botones */
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:0;width:40%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);transform:translateX(-160%) skewX(-20deg);pointer-events:none}
+.btn:hover::after{animation:mShine .8s ease}
+.me .btn-row .btn:first-child::after{animation:mShineLoop 4.5s 2.6s ease-in-out infinite}
+.cnt{font-variant-numeric:tabular-nums}
+
+[data-view]:not([hidden]){animation:mView .55s ease both}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  .sw-c{opacity:1!important}
+  h2 em{background-size:100% .09em}
+}
+</style>
+
+<script>
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $$=(s,r)=>[...(r||document).querySelectorAll(s)];
+
+  /* barra de progreso y profundidad al bajar */
+  const bar=document.createElement("div"); bar.className="scroll-bar"; bar.setAttribute("aria-hidden","true"); document.body.appendChild(bar);
+  const PX=[[".demo",.06],[".shots img:first-child",.05],[".shots img:last-child",-.05],[".phones img:nth-child(1)",.05],[".phones img:nth-child(2)",-.05],[".phones img:nth-child(3)",.09],[".cs-hero",.05],[".art",.06],[".pod-photo",.06],[".bk-img",.06],[".ap-cover",.08],[".soon-img",.04],[".pf-thumbs img:nth-child(1)",-.07],[".pf-thumbs img:nth-child(3)",.07],[".feat-case img",.04]];
+  let ticking=false;
+  function onScroll(){
+    if(ticking) return; ticking=true;
+    requestAnimationFrame(()=>{
+      ticking=false;
+      const h=document.documentElement.scrollHeight-innerHeight;
+      bar.style.transform="scaleX("+(h>0?Math.min(1,scrollY/h):0)+")";
+      if(reduce) return;
+      const vh=innerHeight;
+      PX.forEach(([sel,s])=>$$(sel).forEach(el=>{
+        if(!el.offsetParent) return;
+        const r=el.getBoundingClientRect();
+        if(r.bottom<-200||r.top>vh+200) return;
+        el.style.translate="0 "+(-(r.top+r.height/2-vh/2)*s).toFixed(1)+"px";
+      }));
+    });
+  }
+  addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",onScroll);
+
+  if(reduce){ onScroll(); return; }
+
+  /* estela rosada que deja brillo al pasar */
+  const SPC=["#FFD1E8","#FF8CC6","#FFFFFF","#FFB3D9","#F7C873"];
+  const rnd=(a,b)=>a+Math.random()*(b-a);
+  function rel(host,el){ const r=el.getBoundingClientRect(), h=host.getBoundingClientRect(); return {x:r.left-h.left,y:r.top-h.top,w:r.width,h:r.height}; }
+  function sparkle(host,x,y,s,n,spread){
+    for(let k=0;k<n;k++){
+      const sp=document.createElement("span"); sp.className="sw-sp"; sp.setAttribute("aria-hidden","true");
+      sp.style.left=(x+rnd(-1,1)*s*(spread||.6))+"px"; sp.style.top=(y+rnd(-1,1)*s*(spread||.6))+"px";
+      sp.style.setProperty("--z",(s*rnd(.28,.6)).toFixed(1)+"px");
+      sp.style.setProperty("--dx",(rnd(-.7,.7)*s).toFixed(1)+"px");
+      sp.style.setProperty("--dy",(rnd(.2,1.3)*s).toFixed(1)+"px");
+      sp.style.setProperty("--t",Math.round(rnd(900,1700))+"ms");
+      sp.style.color=SPC[(Math.random()*SPC.length)|0];
+      sp.addEventListener("animationend",()=>sp.remove());
+      host.appendChild(sp);
+    }
+  }
+  function trail(host,x,y,s){ const t=document.createElement("span"); t.className="sw-tr"; t.setAttribute("aria-hidden","true"); t.style.left=x+"px"; t.style.top=y+"px"; t.style.setProperty("--s",(s*.75).toFixed(1)+"px"); t.addEventListener("animationend",()=>t.remove()); host.appendChild(t); }
+  function split(el,text){
+    el.textContent="";
+    text.split(/(\s+)/).forEach(part=>{
+      if(!part) return;
+      if(/^\s+$/.test(part)){ el.appendChild(document.createTextNode(part)); return; }
+      const w=document.createElement("span"); w.className="sw-w"; w.setAttribute("aria-hidden","true");
+      [...part].forEach(ch=>{ const c=document.createElement("span"); c.className="sw-c"; c.textContent=ch; w.appendChild(c); });
+      el.appendChild(w);
+    });
+    return [...el.querySelectorAll(".sw-c")];
+  }
+  function sweep(host,el,text,speed){
+    return new Promise(done=>{
+      if(getComputedStyle(host).position==="static") host.style.position="relative";
+      const chars=split(el,text);
+      if(!chars.length) return done(chars);
+      const first=rel(host,chars[0]), s=Math.max(10,first.h*.55);
+      const comet=document.createElement("span"); comet.className="sw-comet"; comet.setAttribute("aria-hidden","true");
+      comet.style.setProperty("--s",s.toFixed(1)+"px");
+      comet.style.transform="translate("+first.x+"px,"+(first.y+first.h/2)+"px)";
+      host.appendChild(comet); void comet.offsetWidth;
+      comet.style.transition="transform "+speed+"ms linear,opacity .5s";
+      let i=0;
+      (function step(){
+        const c=chars[i], r=rel(host,c), x=r.x+r.w, y=r.y+r.h/2;
+        c.classList.add("on");
+        comet.style.transform="translate("+x+"px,"+y+"px)";
+        trail(host,x,y,s);
+        if(Math.random()<.75) sparkle(host,x,y,s,Math.random()<.4?2:1);
+        if(++i<chars.length) setTimeout(step,speed);
+        else { setTimeout(()=>{ sparkle(host,x,y,s,9,1); comet.style.opacity="0"; setTimeout(()=>{ comet.remove(); done(chars); },550); },speed); }
+      })();
+    });
+  }
+
+  /* lema del círculo: cada frase aparece con la estela y se desvanece en polvo brillante */
+  const b3=document.querySelector(".badge-t .b3");
+  if(b3){
+    const host=b3.closest(".badge-t"), phrases=["educación que inspira","ideas que transforman"]; let p=0;
+    b3.setAttribute("aria-label",phrases.join(" · "));
+    split(b3,phrases[0]);
+    const wait=ms=>new Promise(r=>setTimeout(r,ms));
+    (async function loop(){
+      await wait(2200);
+      for(;;){
+        const chars=await sweep(host,b3,phrases[p],65);
+        await wait(2800);
+        chars.forEach((c,j)=>{ c.classList.remove("on"); c.classList.add("out"); if(j%3===0){ const r=rel(host,c); sparkle(host,r.x+r.w/2,r.y+r.h/2,r.h*.45,1,.4); } });
+        await wait(600);
+        p=(p+1)%phrases.length;
+      }
+    })();
+  }
+
+  /* números que cuentan */
+  $$(".chip").forEach(el=>{ const m=el.textContent.match(/^(\d+)([\s\S]*)$/); if(m&&!el.children.length){ el.textContent=""; const b=document.createElement("span"); b.className="cnt"; b.textContent=m[1]; b.dataset.to=m[1]; el.append(b,m[2]); } });
+  $$(".feat li span").forEach(el=>{ if(el.children.length) return; const m=el.textContent.match(/^([\s\S]*?)(\d+)([\s\S]*)$/); if(!m) return; el.textContent=""; const b=document.createElement("span"); b.className="cnt"; b.textContent=m[2]; b.dataset.to=m[2]; el.append(m[1],b,m[3]); });
+  function count(b){ const to=+b.dataset.to, t0=performance.now(), dur=1300;
+    (function f(now){ const k=Math.min(1,(now-t0)/dur), e=1-Math.pow(1-k,3); b.textContent=Math.round(to*e); if(k<1) requestAnimationFrame(f); })(t0); }
+
+  if(!("IntersectionObserver" in window)){ onScroll(); return; }
+
+  const cntIO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ count(e.target); cntIO.unobserve(e.target); } }),{threshold:.6});
+  const h2IO=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("seen"); h2IO.unobserve(e.target); } }),{threshold:.5});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+
+  const SEL=".card,.line,.wk,.pg,.room,.mods > div,.dwa > div,.head,.subhead,.soon,.testi,.feat-case,.pf-teaser,.cs-steps li,.art-axes > div,.split > *,.pod > *,.vid,.tbl-wrap,.cs-shot,.cs-essay,.offer > *,.facts,.note";
+  function prep(view){
+    if(!view) return;
+    const all=$$(SEL,view).filter(el=>!el.closest(".me")&&!el.closest(".viewer"));
+    const set=new Set(all);
+    const targets=all.filter(el=>{ let p=el.parentElement; while(p&&p!==view){ if(set.has(p)) return false; p=p.parentElement; } return true; });
+    const vh=innerHeight, groups=new Map();
+    targets.forEach(el=>{
+      if(el.dataset.mv) return; el.dataset.mv="1";
+      const r=el.getBoundingClientRect();
+      if(r.top<vh*.9) return;
+      const g=groups.get(el.parentElement)||0; groups.set(el.parentElement,g+1);
+      el.style.setProperty("--d",Math.min(g*.09,.45)+"s");
+      el.classList.add("rv");
+      const sp=el.parentElement;
+      if(sp.matches(".split,.pod")) el.classList.add(el===sp.firstElementChild?"from-l":"from-r");
+      else if(el.matches(".pg")) el.classList.add("zoom");
+      el.addEventListener("transitionend",function done(ev){ if(ev.target!==el||ev.propertyName!=="opacity") return; el.classList.remove("rv","in","from-l","from-r","zoom"); el.style.removeProperty("--d"); el.removeEventListener("transitionend",done); });
+      io.observe(el);
+    });
+    $$("h2",view).forEach(h=>{ if(!h.dataset.mv){ h.dataset.mv="1"; h2IO.observe(h); } });
+    $$(".cnt",view).forEach(b=>{ if(!b.dataset.mv){ b.dataset.mv="1"; cntIO.observe(b); } });
+  }
+  const current=()=>views.find(v=>!v.hidden);
+  const origShow=show;
+  show=function(id,scroll){ origShow(id,scroll); requestAnimationFrame(()=>{ prep(current()); onScroll(); }); };
+  prep(current()); onScroll();
+
+  /* inclinación 3D al pasar el ratón */
+  if(matchMedia("(hover: hover) and (pointer: fine)").matches){
+    $$(".line,.feat-case,.pf-teaser,.pg,.wk-img,.badge,a.card").forEach(el=>{
+      const k=el.classList.contains("badge")?16:el.classList.contains("pg")?10:6;
+      el.addEventListener("pointermove",e=>{
+        if(el.classList.contains("rv")) return;
+        const r=el.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+        el.style.transform="perspective(900px) rotateY("+(x*k).toFixed(2)+"deg) rotateX("+(-y*k).toFixed(2)+"deg) translateY(-4px)";
+      });
+      el.addEventListener("pointerleave",()=>{ el.style.transform=""; });
+    });
+  }
+})();
+</script>
+
+<!-- ============ EFECTOS: FICHAS APILADAS, CARRUSEL, HISTORIA DWA, NÚMEROS ============ -->
+<style id="effects">
+:root{--pin:66px}
+@media (max-width:760px){:root{--pin:0px}}
+
+/* fichas apiladas */
+.stackcards{list-style:none;margin:0;padding:0 0 2rem;display:flex;flex-direction:column;gap:clamp(1.2rem,3vw,2rem)}
+.sc{position:sticky;top:calc(var(--pin) + 20px + var(--i) * 18px);background:var(--bgc);color:var(--fgc);border-radius:28px;padding:clamp(1.6rem,4vw,2.8rem);min-height:clamp(220px,28vw,300px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:1rem clamp(1.4rem,4vw,3rem);align-items:center;box-shadow:0 -8px 30px rgba(42,14,28,.18);transform-origin:50% 0;will-change:transform}
+.sc-n{font-family:"Fraunces",var(--f-display);font-style:italic;font-weight:600;font-size:clamp(3rem,7vw,5.5rem);line-height:.9;align-self:start}
+.sc-word{font-family:var(--f-body);font-style:normal;font-size:.76rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;line-height:1;border:1.5px solid currentColor;border-radius:999px;padding:.5rem .9rem;white-space:nowrap}
+.sc-body{display:flex;flex-direction:column;gap:.8rem;min-width:0}
+.sc h3{font-family:var(--f-body);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-.02em}
+.sc p{color:inherit;opacity:.88;max-width:52ch;font-size:1.05rem}
+.sc-btn{align-self:flex-start;color:inherit;text-decoration:none;border:1.5px solid currentColor;border-radius:999px;padding:0 1.2rem;font-weight:800;font-size:.92rem;min-height:44px;display:inline-flex;align-items:center;transition:background .2s,color .2s}
+.sc-btn:hover{background:var(--fgc);color:var(--bgc)}
+.sc-img{width:clamp(140px,20vw,230px);aspect-ratio:1;object-fit:cover;border-radius:50%;box-shadow:0 18px 40px rgba(0,0,0,.3)}
+.steps-stack .sc{grid-template-columns:auto minmax(0,1fr);min-height:clamp(170px,22vw,230px)}
+@media (max-width:700px){.sc{grid-template-columns:1fr;gap:.8rem}.sc-img{display:none}.sc-word{justify-self:start}.steps-stack .sc{grid-template-columns:auto minmax(0,1fr)}}
+
+/* carrusel */
+.carousel-band{overflow:hidden}
+.car-head{display:flex;justify-content:space-between;align-items:end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.4rem}
+.car-ctl{display:flex;align-items:center;gap:.8rem}
+.car-count{font-weight:700;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted)}
+.car-count b{color:var(--ink)}
+.car-line{position:relative;width:90px;height:2px;background:var(--line);overflow:hidden}
+.car-line i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(.12);transition:transform .3s}
+.car-btn{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:1.2rem;cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.car-btn:hover{background:var(--accent);color:var(--on-accent);transform:scale(1.06)}
+.car-track{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:1.2rem max(16px,calc((100% - 1120px) / 2 + 16px)) 2.4rem;scroll-padding-inline:max(16px,calc((100% - 1120px) / 2 + 16px));scrollbar-width:none;overscroll-behavior-x:contain}
+.car-track::-webkit-scrollbar{display:none}
+.car-track.drag{scroll-snap-type:none;cursor:grabbing}
+.car-track.drag .ccard{pointer-events:none}
+.ccard{--dl:0s;flex:0 0 clamp(250px,24vw,300px);scroll-snap-align:start;min-height:430px;border-radius:24px;background:var(--cc);color:#2A1520;padding:1.3rem 1.3rem 1.1rem;display:flex;flex-direction:column;gap:.7rem;text-decoration:none;box-shadow:0 10px 30px rgba(42,14,28,.12);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,opacity .7s var(--dl),translate .9s cubic-bezier(.2,.7,.2,1) var(--dl)}
+.ccard:hover{transform:translateY(-12px) rotate(-1.2deg);box-shadow:0 30px 50px rgba(42,14,28,.25)}
+.ccard:nth-child(even):hover{transform:translateY(-12px) rotate(1.2deg)}
+.car-track.pre .ccard{opacity:0;translate:90px 0}
+.ccard .pill{align-self:flex-start;border:1px solid rgba(42,21,32,.5);border-radius:999px;padding:.2rem .75rem;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.ccard h3{font-family:var(--f-body);font-weight:800;font-size:1.55rem;line-height:1.05;letter-spacing:-.02em;color:#2A1520}
+.cimg{flex:1;display:grid;place-items:center;padding:.4rem 0;min-height:170px}
+.cimg img{max-height:190px;width:auto;max-width:92%;object-fit:contain;border-radius:10px;box-shadow:0 18px 30px rgba(42,14,28,.28);transform:rotate(-3deg);transition:transform .6s cubic-bezier(.2,.7,.2,1);-webkit-user-drag:none}
+.ccard:hover .cimg img{transform:rotate(3deg) scale(1.08)}
+.ccard p{font-size:.9rem;line-height:1.45;color:#4A3440}
+.cfoot{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid rgba(42,21,32,.18);padding-top:.7rem;font-size:.74rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4A3440}
+.cfoot b{font-family:"Fraunces",var(--f-display);font-style:italic;text-transform:none;letter-spacing:0;font-size:1.45rem;color:#2A1520}
+.cfoot b::after{content:" →"}
+.cbub{position:fixed;left:0;top:0;width:78px;height:78px;margin:-39px 0 0 -39px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;z-index:45;scale:0;transition:scale .25s cubic-bezier(.2,.7,.2,1);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.cbub.on{scale:1}
+
+/* historia del diario DWA */
+.scrolly{height:300vh;height:300svh;margin-top:1rem}
+.scrolly-pin{position:sticky;top:var(--pin);height:calc(100vh - var(--pin));height:calc(100svh - var(--pin));display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:1rem 3rem;align-items:center;padding-block:1.5rem}
+.ss-text{position:relative;min-height:17rem}
+.ss{position:absolute;inset:0 0 auto 0;display:flex;flex-direction:column;gap:1rem;opacity:0;transform:translateY(34px);transition:opacity .6s,transform .7s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.ss.is-on{opacity:1;transform:none;pointer-events:auto}
+.ss-k{align-self:flex-start;background:var(--c);color:#1E0F18;font-weight:800;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;padding:.35rem .85rem;border-radius:999px}
+.ss-h{font-family:"Fraunces",var(--f-display);font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(2.4rem,5.5vw,4.4rem);line-height:1}
+.ss-h em{font-style:italic;color:var(--accent)}
+.ss p{font-size:1.2rem;color:var(--muted);max-width:30ch}
+.stage{position:relative;justify-self:center;height:min(62vh,560px);aspect-ratio:700/990;max-width:100%}
+.st-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;box-shadow:0 30px 60px rgba(74,30,54,.3);opacity:0;transform:translateY(46px) rotate(5deg) scale(.93);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.st-img.is-on{opacity:1;transform:rotate(-2deg)}
+.st-letter{position:absolute;right:-14px;top:-14px;width:92px;height:92px;border-radius:50%;background:var(--plum);color:var(--c);display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:3.2rem;line-height:1;box-shadow:0 14px 30px rgba(0,0,0,.3);z-index:2}
+.st-letter.pop{animation:mPop .6s cubic-bezier(.2,.7,.2,1)}
+.ss-prog{grid-column:1/-1;display:flex;gap:1.4rem;align-items:center;flex-wrap:wrap;position:relative;padding-top:.9rem}
+.ss-bar{position:absolute;left:0;right:0;top:0;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.ss-bar i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+.ss-prog button{background:none;border:0;font:inherit;font-size:.82rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);cursor:pointer;min-height:40px;padding:0 .2rem}
+.ss-prog button.is-on{color:var(--ink)}
+.ss-prog b{color:var(--accent);margin-right:.3rem}
+@media (max-width:760px){
+  .scrolly-pin{grid-template-columns:1fr;grid-template-rows:auto auto auto;align-content:center;gap:1.2rem}
+  .stage{height:36vh;height:36svh;order:-1}
+  .st-letter{width:64px;height:64px;font-size:2.2rem;right:-8px;top:-8px}
+  .ss-text{min-height:12.5rem}
+  .ss-h{font-size:2.2rem}
+  .ss p{font-size:1.05rem}
+}
+
+/* números sobre foto */
+.stats{position:relative;overflow:hidden;background:#2A1020;color:#FCEBD9;padding-block:clamp(4.5rem,11vw,8rem)}
+.stats-bg{position:absolute;left:0;top:-15%;width:100%;height:130%;max-width:none;object-fit:cover;filter:saturate(.75) contrast(1.05);opacity:.5}
+.stats::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(42,16,32,.5),rgba(42,16,32,.88))}
+.stats-in{position:relative;z-index:1;display:flex;flex-direction:column;gap:clamp(2.5rem,6vw,4rem)}
+.stats-h{font-family:"Fraunces",var(--f-display);font-weight:700;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:clamp(2.2rem,5.4vw,4.4rem);line-height:1.04;color:#FCEBD9;max-width:20ch}
+.stats-h em{color:#D4A24C}
+.stats-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-top:1px solid rgba(255,255,255,.22)}
+.stats-row div{padding:1.4rem 1rem 0 0}
+.stats-row dt{font-family:"Fraunces",var(--f-display);font-weight:600;font-size:clamp(3rem,7vw,5.2rem);line-height:1;color:#FFFFFF;font-variant-numeric:tabular-nums}
+.stats-row dt small{font-size:.32em;margin-left:.2em;color:#F0DCE4;font-family:var(--f-body);font-weight:700}
+.stats-row dd{margin:.5rem 0 0;color:#F0DCE4;font-size:.98rem}
+@media (max-width:760px){.stats-row{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:1.6rem}}
+</style>
+
+<script>
+(function(){
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine=matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const pad=n=>String(n).padStart(2,"0");
+
+  /* carrusel */
+  const tr=document.getElementById("carTrack");
+  if(tr){
+    const cards=[...tr.children], now=document.getElementById("carNow"), fill=document.getElementById("carFill");
+    document.getElementById("carAll").textContent=pad(cards.length);
+    cards.forEach((c,i)=>{ c.style.setProperty("--dl",(i*.07)+"s"); c.querySelectorAll("img").forEach(im=>im.draggable=false); });
+    const step=()=>cards[0].getBoundingClientRect().width+(parseFloat(getComputedStyle(tr).columnGap)||19);
+    function upd(){ const max=tr.scrollWidth-tr.clientWidth, p=max>0?tr.scrollLeft/max:0; now.textContent=pad(Math.min(cards.length,Math.round(tr.scrollLeft/step())+1)); fill.style.transform="scaleX("+Math.max(.12,p)+")"; }
+    tr.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
+    document.getElementById("carPrev").addEventListener("click",()=>tr.scrollBy({left:-step(),behavior:reduce?"auto":"smooth"}));
+    document.getElementById("carNext").addEventListener("click",()=>{ const max=tr.scrollWidth-tr.clientWidth; if(tr.scrollLeft>=max-4) tr.scrollTo({left:0,behavior:reduce?"auto":"smooth"}); else tr.scrollBy({left:step(),behavior:reduce?"auto":"smooth"}); });
+    let down=false,sx=0,sl=0,moved=false;
+    tr.addEventListener("pointerdown",e=>{ if(e.pointerType!=="mouse"||e.button!==0) return; down=true; moved=false; sx=e.clientX; sl=tr.scrollLeft; });
+    addEventListener("pointermove",e=>{ if(!down) return; const dx=e.clientX-sx; if(Math.abs(dx)>6){ moved=true; tr.classList.add("drag"); } if(moved) tr.scrollLeft=sl-dx; });
+    addEventListener("pointerup",()=>{ if(!down) return; down=false; tr.classList.remove("drag"); });
+    tr.addEventListener("click",e=>{ if(moved){ e.preventDefault(); e.stopPropagation(); moved=false; } },true);
+    tr.addEventListener("dragstart",e=>e.preventDefault());
+    upd();
+    if(!reduce && "IntersectionObserver" in window && tr.getBoundingClientRect().top>innerHeight*.85){
+      tr.classList.add("pre");
+      const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ tr.classList.remove("pre"); io.disconnect(); setTimeout(()=>cards.forEach(c=>c.style.setProperty("--dl","0s")),1400); } },{threshold:.2});
+      io.observe(tr);
+    }
+    if(fine && !reduce){
+      const b=document.createElement("div"); b.className="cbub"; b.textContent="Ver"; b.setAttribute("aria-hidden","true"); document.body.appendChild(b);
+      tr.addEventListener("pointermove",e=>{ b.style.transform="translate("+e.clientX+"px,"+e.clientY+"px)"; b.classList.toggle("on",!!e.target.closest(".ccard")&&!tr.classList.contains("drag")); });
+      tr.addEventListener("pointerleave",()=>b.classList.remove("on"));
+      addEventListener("scroll",()=>b.classList.remove("on"),{passive:true});
+    }
+  }
+
+  /* historia del diario DWA */
+  const sy=document.getElementById("dwaScrolly");
+  let syUpd=()=>{};
+  if(sy){
+    const ss=[...sy.querySelectorAll(".ss")], im=[...sy.querySelectorAll(".st-img")], bt=[...sy.querySelectorAll(".ss-prog button")];
+    const letter=sy.querySelector(".st-letter"), barI=sy.querySelector(".ss-bar i");
+    const L=["D","W","A"], C=["var(--d)","var(--w)","var(--a)"]; let cur=0;
+    function setStep(i){ if(i===cur) return; cur=i; [ss,im,bt].forEach(g=>g.forEach((el,j)=>el.classList.toggle("is-on",j===i))); letter.textContent=L[i]; letter.style.setProperty("--c",C[i]); letter.classList.remove("pop"); void letter.offsetWidth; letter.classList.add("pop"); }
+    syUpd=function(){ if(!sy.offsetParent) return; const r=sy.getBoundingClientRect(), total=r.height-innerHeight, p=Math.max(0,Math.min(.9999,-r.top/Math.max(1,total))); barI.style.transform="scaleX("+p.toFixed(4)+")"; setStep(Math.floor(p*3)); };
+    bt.forEach((b,i)=>b.addEventListener("click",()=>{ const r=sy.getBoundingClientRect(), total=r.height-innerHeight; scrollTo({top:scrollY+r.top+total*(i+.5)/3,behavior:reduce?"auto":"smooth"}); }));
+  }
+
+  /* fichas apiladas: la de atrás se achica un poco */
+  const stacks=[...document.querySelectorAll(".stackcards")];
+  function stackUpd(){
+    if(reduce) return;
+    stacks.forEach(s=>{
+      if(!s.offsetParent) return;
+      const cs=[...s.children];
+      cs.forEach((c,i)=>{
+        const n=cs[i+1];
+        if(!n){ c.style.transform=""; c.style.filter=""; return; }
+        const r=c.getBoundingClientRect(), nr=n.getBoundingClientRect();
+        const ov=Math.max(0,Math.min(1,(r.bottom-nr.top)/r.height));
+        c.style.transform=ov?"scale("+(1-ov*.05).toFixed(4)+")":"";
+        c.style.filter=ov?"brightness("+(1-ov*.2).toFixed(3)+")":"";
+      });
+    });
+  }
+
+  /* foto de la franja de números con profundidad */
+  const sbg=document.querySelector(".stats-bg");
+  function statsUpd(){ if(reduce||!sbg||!sbg.offsetParent) return; const r=sbg.parentElement.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; sbg.style.translate="0 "+((r.top+r.height/2-innerHeight/2)*-.12).toFixed(1)+"px"; }
+
+  let tick=false;
+  function all(){ if(tick) return; tick=true; requestAnimationFrame(()=>{ tick=false; syUpd(); stackUpd(); statsUpd(); }); }
+  addEventListener("scroll",all,{passive:true}); addEventListener("resize",all);
+  document.addEventListener("click",()=>setTimeout(all,60));
+  all();
+})();
+</script>
+
 </body>
 </html>
